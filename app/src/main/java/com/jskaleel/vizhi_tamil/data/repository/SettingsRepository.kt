@@ -2,23 +2,27 @@ package com.jskaleel.vizhi_tamil.data.repository
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.jskaleel.vizhi_tamil.domain.model.AppSettings
-import com.jskaleel.vizhi_tamil.domain.model.ExportFormat
-import com.jskaleel.vizhi_tamil.domain.model.OcrLanguage
-import com.jskaleel.vizhi_tamil.domain.model.PageSegmentation
+import com.jskaleel.vizhi_tamil.domain.model.ReadingSpeed
+import com.jskaleel.vizhi_tamil.domain.model.TextSize
 import com.jskaleel.vizhi_tamil.domain.model.ThemeMode
+import com.jskaleel.vizhi_tamil.domain.model.UiMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 interface SettingsRepository {
     val settings: Flow<AppSettings>
+    suspend fun setUiMode(mode: UiMode)
+    suspend fun setOnboardingCompleted(completed: Boolean)
     suspend fun setThemeMode(mode: ThemeMode)
-    suspend fun setOcrLanguage(language: OcrLanguage)
-    suspend fun setPageSegmentation(mode: PageSegmentation)
-    suspend fun setExportFormat(format: ExportFormat)
+    suspend fun setTextSize(size: TextSize)
+    suspend fun setReadingSpeed(speed: ReadingSpeed)
+    suspend fun setScreenNarration(enabled: Boolean)
+    suspend fun setHighContrast(enabled: Boolean)
 }
 
 class SettingsRepositoryImpl @Inject constructor(
@@ -27,23 +31,37 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override val settings: Flow<AppSettings> = dataStore.data.map { prefs ->
         AppSettings(
+            onboardingCompleted = prefs[KEY_ONBOARDING_DONE] ?: false,
+            uiMode = prefs.readEnum(KEY_UI_MODE, UiMode.STANDARD),
             themeMode = prefs.readEnum(KEY_THEME, ThemeMode.SYSTEM),
-            ocrLanguage = prefs.readEnum(KEY_LANGUAGE, OcrLanguage.TAMIL_ENGLISH),
-            pageSegMode = prefs.readEnum(KEY_PSM, PageSegmentation.AUTO_OSD),
-            exportFormat = prefs.readEnum(KEY_EXPORT, ExportFormat.TXT),
+            textSize = prefs.readEnum(KEY_TEXT_SIZE, TextSize.DEFAULT),
+            readingSpeed = prefs.readEnum(KEY_SPEED, ReadingSpeed.NORMAL),
+            screenNarration = prefs[KEY_NARRATION] ?: true,
+            highContrast = prefs[KEY_HIGH_CONTRAST] ?: false,
         )
     }
 
+    override suspend fun setUiMode(mode: UiMode) = putEnum(KEY_UI_MODE, mode)
+
+    override suspend fun setOnboardingCompleted(completed: Boolean) =
+        putBoolean(KEY_ONBOARDING_DONE, completed)
+
     override suspend fun setThemeMode(mode: ThemeMode) = putEnum(KEY_THEME, mode)
 
-    override suspend fun setOcrLanguage(language: OcrLanguage) = putEnum(KEY_LANGUAGE, language)
+    override suspend fun setTextSize(size: TextSize) = putEnum(KEY_TEXT_SIZE, size)
 
-    override suspend fun setPageSegmentation(mode: PageSegmentation) = putEnum(KEY_PSM, mode)
+    override suspend fun setReadingSpeed(speed: ReadingSpeed) = putEnum(KEY_SPEED, speed)
 
-    override suspend fun setExportFormat(format: ExportFormat) = putEnum(KEY_EXPORT, format)
+    override suspend fun setScreenNarration(enabled: Boolean) = putBoolean(KEY_NARRATION, enabled)
+
+    override suspend fun setHighContrast(enabled: Boolean) = putBoolean(KEY_HIGH_CONTRAST, enabled)
 
     private suspend fun <T : Enum<T>> putEnum(key: Preferences.Key<String>, value: T) {
         dataStore.edit { it[key] = value.name }
+    }
+
+    private suspend fun putBoolean(key: Preferences.Key<Boolean>, value: Boolean) {
+        dataStore.edit { it[key] = value }
     }
 
     private inline fun <reified T : Enum<T>> Preferences.readEnum(
@@ -54,9 +72,12 @@ class SettingsRepositoryImpl @Inject constructor(
     } ?: default
 
     companion object {
+        private val KEY_ONBOARDING_DONE = booleanPreferencesKey("onboarding_completed")
+        private val KEY_UI_MODE = stringPreferencesKey("ui_mode")
         private val KEY_THEME = stringPreferencesKey("theme_mode")
-        private val KEY_LANGUAGE = stringPreferencesKey("ocr_language")
-        private val KEY_PSM = stringPreferencesKey("page_seg_mode")
-        private val KEY_EXPORT = stringPreferencesKey("export_format")
+        private val KEY_TEXT_SIZE = stringPreferencesKey("text_size")
+        private val KEY_SPEED = stringPreferencesKey("reading_speed")
+        private val KEY_NARRATION = booleanPreferencesKey("screen_narration")
+        private val KEY_HIGH_CONTRAST = booleanPreferencesKey("high_contrast")
     }
 }

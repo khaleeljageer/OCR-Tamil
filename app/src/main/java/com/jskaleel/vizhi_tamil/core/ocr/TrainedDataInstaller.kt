@@ -13,9 +13,9 @@ import javax.inject.Singleton
 
 /**
  * Copies the bundled `tam`/`eng` traineddata from assets into the app's
- * `tessdata` directory. Single source of truth for the copy so both the
- * eager [TrainedDataCopyWorker] pre-warm and the lazy on-demand init in the
- * repository stay consistent.
+ * `tessdata` directory. Single source of truth for the copy so the onboarding
+ * "prepare OCR" step and the lazy on-demand init in the repository stay consistent.
+ * The models only ever come from the APK/AAB — nothing is downloaded.
  */
 @Singleton
 class TrainedDataInstaller @Inject constructor(
@@ -29,9 +29,11 @@ class TrainedDataInstaller @Inject constructor(
             mutex.withLock { copyMissing(languages) }
         }
 
-    /** Blocking install for the WorkManager pre-warm (already off the main thread). */
-    fun installBlocking(languages: List<String> = DEFAULT_LANGUAGES): Result<Unit> =
-        copyMissing(languages)
+    /** True when every bundled model is already copied into tessdata. */
+    fun isInstalled(languages: List<String> = DEFAULT_LANGUAGES): Boolean {
+        val dir = File(context.filesDir, TESSDATA_DIR)
+        return languages.all { File(dir, "$it.traineddata").let { f -> f.exists() && f.length() > 0L } }
+    }
 
     private fun copyMissing(languages: List<String>): Result<Unit> {
         val tessDataDir = File(context.filesDir, TESSDATA_DIR).apply {
@@ -48,9 +50,13 @@ class TrainedDataInstaller @Inject constructor(
     private fun copyLanguage(tessDataDir: File, lang: String) {
         val target = File(tessDataDir, "$lang.traineddata")
         if (target.exists() && target.length() > 0L) return
+        // Copy to a temp file and rename, so an interrupted copy never leaves a
+        // truncated model that would look "installed" on the next launch.
+        val temp = File(tessDataDir, "$lang.traineddata.tmp")
         context.assets.open("$TESSDATA_DIR/$lang.traineddata").use { input ->
-            target.outputStream().use { output -> input.copyTo(output) }
+            temp.outputStream().use { output -> input.copyTo(output) }
         }
+        if (!temp.renameTo(target)) throw IOException("Could not install $lang.traineddata")
     }
 
     companion object {

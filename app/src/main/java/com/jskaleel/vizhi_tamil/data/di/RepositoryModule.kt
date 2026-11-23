@@ -1,5 +1,7 @@
 package com.jskaleel.vizhi_tamil.data.di
 
+import com.jskaleel.vizhi_tamil.core.input.ImageImporter
+import com.jskaleel.vizhi_tamil.core.input.ImageImporterImpl
 import com.jskaleel.vizhi_tamil.data.repository.OCRRepository
 import com.jskaleel.vizhi_tamil.data.repository.OCRRepositoryImpl
 import com.jskaleel.vizhi_tamil.data.repository.SettingsRepository
@@ -25,4 +27,10 @@ abstract class RepositoryModule {
     abstract fun getSettingsRepository(
         repository: SettingsRepositoryImpl
     ): SettingsRepository
+
+    @Binds
+    @Singleton
+    abstract fun getImageImporter(
+        importer: ImageImporterImpl
+    ): ImageImporter
 }

@@ -2,27 +2,33 @@ package com.jskaleel.vizhi_tamil.data.repository
 
 import com.googlecode.tesseract.android.TessBaseAPI
 import com.jskaleel.vizhi_tamil.core.model.OCRResult
+import com.jskaleel.vizhi_tamil.core.ocr.OcrConfig
 import com.jskaleel.vizhi_tamil.core.ocr.TrainedDataInstaller
 import com.jskaleel.vizhi_tamil.core.utils.toRelativeTimeStamp
 import com.jskaleel.vizhi_tamil.data.source.local.room.dao.RecentScanDao
 import com.jskaleel.vizhi_tamil.data.source.local.room.entity.RecentScan
 import com.jskaleel.vizhi_tamil.data.source.local.storage.FileStorage
 import com.jskaleel.vizhi_tamil.domain.model.ImageOCR
-import com.jskaleel.vizhi_tamil.domain.model.OcrLanguage
-import com.jskaleel.vizhi_tamil.domain.model.PageSegmentation
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import javax.inject.Inject
+import kotlin.coroutines.coroutineContext
+
+/** Called before each page is recognised: (1-based page number, total pages). */
+typealias PageProgress = (page: Int, total: Int) -> Unit
 
 interface OCRRepository {
     /** Recognises text across all pages, persists one scan, and returns it with its id. */
-    suspend fun recognizeAndSave(imagePaths: List<String>): OCRResult<ImageOCR>
+    suspend fun recognizeAndSave(
+        imagePaths: List<String>,
+        onProgress: PageProgress = { _, _ -> },
+    ): OCRResult<ImageOCR>
     suspend fun getScan(id: Int): ImageOCR?
     suspend fun updateScanText(id: Int, text: String)
     fun getRecentScans(): Flow<List<ImageOCR>>
@@ -34,56 +40,51 @@ class OCRRepositoryImpl @Inject constructor(
     private val fileStorage: FileStorage,
     private val recentScanDao: RecentScanDao,
     private val trainedDataInstaller: TrainedDataInstaller,
-    private val settingsRepository: SettingsRepository,
 ) : OCRRepository {
 
     // Tesseract init is deferred off the constructor: it must run on a background
     // thread and only after the traineddata has been copied into place.
     private val initMutex = Mutex()
 
-    // Which language the native engine is currently initialised for; null = none.
     @Volatile
-    private var initializedLanguage: String? = null
+    private var initialized = false
 
     // TessBaseAPI holds native per-call state and is not thread-safe, so
     // concurrent recognition is serialised.
     private val recognitionMutex = Mutex()
 
-    private suspend fun ensureInitialized(
-        language: OcrLanguage,
-        pageSeg: PageSegmentation,
-    ): Result<Unit> = initMutex.withLock {
-        if (initializedLanguage != language.code) {
+    private suspend fun ensureInitialized(): Result<Unit> = initMutex.withLock {
+        if (!initialized) {
             trainedDataInstaller.ensureInstalled().getOrElse {
                 return@withLock Result.failure(it)
             }
-            val ok = tessBaseAPI.init(fileStorage.getFilesDir().absolutePath, language.code)
+            val ok = tessBaseAPI.init(fileStorage.getFilesDir().absolutePath, OcrConfig.LANGUAGE)
             if (!ok) {
                 return@withLock Result.failure(IllegalStateException("Tesseract init failed"))
             }
-            initializedLanguage = language.code
+            tessBaseAPI.pageSegMode = OcrConfig.PAGE_SEG_MODE
+            initialized = true
         }
-        // Page segmentation is cheap to change between recognitions.
-        tessBaseAPI.pageSegMode = pageSeg.toTessMode()
         Result.success(Unit)
     }
 
     override suspend fun recognizeAndSave(
         imagePaths: List<String>,
+        onProgress: PageProgress,
     ): OCRResult<ImageOCR> = withContext(Dispatchers.IO) {
         if (imagePaths.isEmpty()) {
-            return@withContext OCRResult.Error(message = "No image to scan")
+            return@withContext OCRResult.Error(OCRResult.ERROR_NO_IMAGE, "No image to scan")
         }
-        val settings = settingsRepository.settings.first()
-        ensureInitialized(settings.ocrLanguage, settings.pageSegMode).getOrElse {
+        ensureInitialized().getOrElse {
             return@withContext OCRResult.Error(
-                message = it.message ?: "Failed to initialise OCR engine",
+                OCRResult.ERROR_ENGINE,
+                it.message ?: "Failed to initialise OCR engine",
             )
         }
 
-        val recognition = recognitionMutex.withLock { recognizePages(imagePaths) }
+        val recognition = recognitionMutex.withLock { recognizePages(imagePaths, onProgress) }
         if (recognition.text.isBlank()) {
-            return@withContext OCRResult.Error(message = "No text found in the image")
+            return@withContext OCRResult.Error(OCRResult.ERROR_NO_TEXT, "No text found in the image")
         }
 
         val timeStamp = System.currentTimeMillis()
@@ -108,11 +109,17 @@ class OCRRepositoryImpl @Inject constructor(
         )
     }
 
-    private fun recognizePages(imagePaths: List<String>): Recognition {
+    private suspend fun recognizePages(
+        imagePaths: List<String>,
+        onProgress: PageProgress,
+    ): Recognition {
         val builder = StringBuilder()
         var confidenceSum = 0
         var pageCount = 0
-        imagePaths.forEach { path ->
+        imagePaths.forEachIndexed { index, path ->
+            // Cancelling (e.g. the user taps Cancel) stops between pages.
+            coroutineContext.ensureActive()
+            onProgress(index + 1, imagePaths.size)
             tessBaseAPI.setImage(File(path))
             val pageText = runCatching { tessBaseAPI.getUTF8Text() }.getOrDefault("").trim()
             if (pageText.isNotEmpty()) {
@@ -163,13 +170,6 @@ class OCRRepositoryImpl @Inject constructor(
             tmpImagePath.copyTo(newFile, overwrite = true)
         }
         return newFile.path
-    }
-
-    private fun PageSegmentation.toTessMode(): Int = when (this) {
-        PageSegmentation.AUTO_OSD -> TessBaseAPI.PageSegMode.PSM_AUTO_OSD
-        PageSegmentation.AUTO -> TessBaseAPI.PageSegMode.PSM_AUTO
-        PageSegmentation.SINGLE_BLOCK -> TessBaseAPI.PageSegMode.PSM_SINGLE_BLOCK
-        PageSegmentation.SINGLE_LINE -> TessBaseAPI.PageSegMode.PSM_SINGLE_LINE
     }
 
     private data class Recognition(val text: String, val accuracy: Int)

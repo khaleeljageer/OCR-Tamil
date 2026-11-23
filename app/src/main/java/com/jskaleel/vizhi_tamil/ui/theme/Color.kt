@@ -1,81 +1,226 @@
 package com.jskaleel.vizhi_tamil.ui.theme
 
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-// ---- Brand seeds -----------------------------------------------------------
-val RustRed = Color(0xFFB7410E)
-val Cream = Color(0xFFFFFDD0)
+// All text/background pairs below are ≥ 4.5:1; interactive outlines ≥ 3:1.
 
-// ---- Light scheme tokens (RustRed / Cream family) --------------------------
-val LightPrimary = Color(0xFFB7410E)
-val LightOnPrimary = Color(0xFFFFFFFF)
-val LightPrimaryContainer = Color(0xFFFFDBCF)
-val LightOnPrimaryContainer = Color(0xFF3A0B00)
+// ---- Standard (Material 3) — tonal palette from the terracotta seed #8C491A ----
+internal val StandardLightColors = lightColorScheme(
+    primary = Color(0xFF8C491A),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFFFDBC9),
+    onPrimaryContainer = Color(0xFF331200),
+    secondary = Color(0xFF765748),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFF7DCCD),
+    onSecondaryContainer = Color(0xFF2C160B),
+    tertiary = Color(0xFF56633F),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFDCE9BF),
+    onTertiaryContainer = Color(0xFF161F04),
+    background = Color(0xFFFFF8F5),
+    onBackground = Color(0xFF221A15),
+    surface = Color(0xFFFFF8F5),
+    onSurface = Color(0xFF221A15),
+    surfaceVariant = Color(0xFFF3E5DD),
+    onSurfaceVariant = Color(0xFF52443C),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFFFF1EA),
+    surfaceContainer = Color(0xFFF9EDE6),
+    surfaceContainerHigh = Color(0xFFF3E5DD),
+    surfaceContainerHighest = Color(0xFFE9D8CE),
+    outline = Color(0xFF85736A),
+    outlineVariant = Color(0xFFD7C2B8),
+    error = Color(0xFFBA1A1A),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFDAD6),
+    onErrorContainer = Color(0xFF410002),
+    inverseSurface = Color(0xFF382E29),
+    inverseOnSurface = Color(0xFFFFEDE5),
+    inversePrimary = Color(0xFFFFB68E),
+)
 
-val LightSecondary = Color(0xFF77574E)
-val LightOnSecondary = Color(0xFFFFFFFF)
-val LightSecondaryContainer = Color(0xFFFFDBCF)
-val LightOnSecondaryContainer = Color(0xFF2C150F)
+internal val StandardDarkColors = darkColorScheme(
+    primary = Color(0xFFFFB68E),
+    onPrimary = Color(0xFF532200),
+    primaryContainer = Color(0xFF6F3505),
+    onPrimaryContainer = Color(0xFFFFDBC9),
+    secondary = Color(0xFFE6BEAB),
+    onSecondary = Color(0xFF432A1E),
+    secondaryContainer = Color(0xFF5C4033),
+    onSecondaryContainer = Color(0xFFFFDBC9),
+    tertiary = Color(0xFFC0CDA4),
+    onTertiary = Color(0xFF2B3416),
+    tertiaryContainer = Color(0xFF414C2A),
+    onTertiaryContainer = Color(0xFFDCE9BF),
+    background = Color(0xFF1A120D),
+    onBackground = Color(0xFFF0DFD6),
+    surface = Color(0xFF1A120D),
+    onSurface = Color(0xFFF0DFD6),
+    surfaceVariant = Color(0xFF52443C),
+    onSurfaceVariant = Color(0xFFD7C2B8),
+    surfaceContainerLowest = Color(0xFF140C08),
+    surfaceContainerLow = Color(0xFF221A15),
+    surfaceContainer = Color(0xFF271E19),
+    surfaceContainerHigh = Color(0xFF322823),
+    surfaceContainerHighest = Color(0xFF3D332D),
+    outline = Color(0xFFA08D84),
+    outlineVariant = Color(0xFF52443C),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6),
+    inverseSurface = Color(0xFFF0DFD6),
+    inverseOnSurface = Color(0xFF382E29),
+    inversePrimary = Color(0xFF8C491A),
+)
 
-val LightTertiary = Color(0xFF6C5D2F)
-val LightOnTertiary = Color(0xFFFFFFFF)
-val LightTertiaryContainer = Color(0xFFF5E1A4)
-val LightOnTertiaryContainer = Color(0xFF211B00)
+// ---- Accessible — warm cream ground, terracotta + sage accents ----
+// Filled buttons use the deep terracotta (#8C491A, 6.9:1 with white) rather than the
+// lighter #C67139 from the mock-up, which is only 3.4:1 with white text.
+internal val AccessibleLightColors = lightColorScheme(
+    primary = Color(0xFF8C491A),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFFFE1D0),
+    onPrimaryContainer = Color(0xFF5A2A08),
+    secondary = Color(0xFF56633F),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFE1EECC),
+    onSecondaryContainer = Color(0xFF1E2A0C),
+    tertiary = Color(0xFF645C50),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFEEE7DB),
+    onTertiaryContainer = Color(0xFF201E1D),
+    background = Color(0xFFF5EAD8),
+    onBackground = Color(0xFF201E1D),
+    surface = Color(0xFFF5EAD8),
+    onSurface = Color(0xFF201E1D),
+    surfaceVariant = Color(0xFFEEE7DB),
+    onSurfaceVariant = Color(0xFF574F44),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFFFFFFF),
+    surfaceContainer = Color(0xFFFFFFFF),
+    surfaceContainerHigh = Color(0xFFEEE7DB),
+    surfaceContainerHighest = Color(0xFFDCD3C4),
+    outline = Color(0xFF7A7166),
+    outlineVariant = Color(0xFFDCD3C4),
+    error = Color(0xFFB3261E),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFDAD6),
+    onErrorContainer = Color(0xFF410002),
+    inverseSurface = Color(0xFF34302C),
+    inverseOnSurface = Color(0xFFF5EAD8),
+    inversePrimary = Color(0xFFFFB68E),
+)
 
-val LightBackground = Color(0xFFFFF8E7)
-val LightOnBackground = Color(0xFF201A17)
-val LightSurface = Color(0xFFFFF8E7)
-val LightOnSurface = Color(0xFF201A17)
-val LightSurfaceVariant = Color(0xFFF4DED4)
-val LightOnSurfaceVariant = Color(0xFF53433C)
-val LightOutline = Color(0xFF85736B)
-val LightOutlineVariant = Color(0xFFD8C2B8)
+internal val AccessibleDarkColors = darkColorScheme(
+    primary = Color(0xFFFFB68E),
+    onPrimary = Color(0xFF3A1600),
+    primaryContainer = Color(0xFF5A2A08),
+    onPrimaryContainer = Color(0xFFFFE1D0),
+    secondary = Color(0xFFC3D3A5),
+    onSecondary = Color(0xFF1E2A0C),
+    secondaryContainer = Color(0xFF3C4A26),
+    onSecondaryContainer = Color(0xFFE1EECC),
+    tertiary = Color(0xFFD6CCBF),
+    onTertiary = Color(0xFF201E1D),
+    tertiaryContainer = Color(0xFF3A3530),
+    onTertiaryContainer = Color(0xFFF5EDE4),
+    background = Color(0xFF14110F),
+    onBackground = Color(0xFFF5EDE4),
+    surface = Color(0xFF14110F),
+    onSurface = Color(0xFFF5EDE4),
+    surfaceVariant = Color(0xFF2E2925),
+    onSurfaceVariant = Color(0xFFD6CCBF),
+    surfaceContainerLowest = Color(0xFF0E0C0A),
+    surfaceContainerLow = Color(0xFF1C1916),
+    surfaceContainer = Color(0xFF221E1B),
+    surfaceContainerHigh = Color(0xFF2E2925),
+    surfaceContainerHighest = Color(0xFF3A3530),
+    outline = Color(0xFFA39A8E),
+    outlineVariant = Color(0xFF4A433D),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6),
+    inverseSurface = Color(0xFFF5EDE4),
+    inverseOnSurface = Color(0xFF34302C),
+    inversePrimary = Color(0xFF8C491A),
+)
 
-val LightError = Color(0xFFBA1A1A)
-val LightOnError = Color(0xFFFFFFFF)
-val LightErrorContainer = Color(0xFFFFDAD6)
-val LightOnErrorContainer = Color(0xFF410002)
+// ---- High contrast (accessible mode option) ----
+internal val HighContrastLightColors = lightColorScheme(
+    primary = Color(0xFF5A2300),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFF5A2300),
+    onPrimaryContainer = Color.White,
+    secondary = Color.Black,
+    onSecondary = Color.White,
+    secondaryContainer = Color.Black,
+    onSecondaryContainer = Color.White,
+    tertiary = Color.Black,
+    onTertiary = Color.White,
+    tertiaryContainer = Color.White,
+    onTertiaryContainer = Color.Black,
+    background = Color.White,
+    onBackground = Color.Black,
+    surface = Color.White,
+    onSurface = Color.Black,
+    surfaceVariant = Color(0xFFF0F0F0),
+    onSurfaceVariant = Color(0xFF1F1F1F),
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color.White,
+    surfaceContainer = Color.White,
+    surfaceContainerHigh = Color(0xFFF0F0F0),
+    surfaceContainerHighest = Color(0xFFD6D6D6),
+    outline = Color.Black,
+    outlineVariant = Color.Black,
+    error = Color(0xFF8C0009),
+    onError = Color.White,
+    errorContainer = Color(0xFF8C0009),
+    onErrorContainer = Color.White,
+)
 
-val LightInverseSurface = Color(0xFF362F2B)
-val LightInverseOnSurface = Color(0xFFFBEEE7)
-val LightInversePrimary = Color(0xFFFFB59B)
+internal val HighContrastDarkColors = darkColorScheme(
+    primary = Color(0xFFFFE14D),
+    onPrimary = Color.Black,
+    primaryContainer = Color(0xFFFFE14D),
+    onPrimaryContainer = Color.Black,
+    secondary = Color.White,
+    onSecondary = Color.Black,
+    secondaryContainer = Color.White,
+    onSecondaryContainer = Color.Black,
+    tertiary = Color.White,
+    onTertiary = Color.Black,
+    tertiaryContainer = Color.Black,
+    onTertiaryContainer = Color.White,
+    background = Color.Black,
+    onBackground = Color.White,
+    surface = Color.Black,
+    onSurface = Color.White,
+    surfaceVariant = Color(0xFF1A1A1A),
+    onSurfaceVariant = Color(0xFFF0F0F0),
+    surfaceContainerLowest = Color.Black,
+    surfaceContainerLow = Color.Black,
+    surfaceContainer = Color.Black,
+    surfaceContainerHigh = Color(0xFF1A1A1A),
+    surfaceContainerHighest = Color(0xFF333333),
+    outline = Color.White,
+    outlineVariant = Color.White,
+    error = Color(0xFFFFB4AB),
+    onError = Color.Black,
+    errorContainer = Color(0xFFFFB4AB),
+    onErrorContainer = Color.Black,
+)
 
-// ---- Dark scheme tokens ----------------------------------------------------
-val DarkPrimary = Color(0xFFFFB59B)
-val DarkOnPrimary = Color(0xFF5D1900)
-val DarkPrimaryContainer = Color(0xFF832C00)
-val DarkOnPrimaryContainer = Color(0xFFFFDBCF)
+// ---- Read-aloud highlight (the word currently being spoken) ----
+internal val HighlightWarm = Color(0xFFFFDBC9)
+internal val HighlightWarmDark = Color(0xFF6F3505)
+internal val HighlightYellow = Color(0xFFFFE14D)
 
-val DarkSecondary = Color(0xFFE7BDB2)
-val DarkOnSecondary = Color(0xFF442A22)
-val DarkSecondaryContainer = Color(0xFF5D4037)
-val DarkOnSecondaryContainer = Color(0xFFFFDBCF)
-
-val DarkTertiary = Color(0xFFD8C58B)
-val DarkOnTertiary = Color(0xFF3A2F05)
-val DarkTertiaryContainer = Color(0xFF52461B)
-val DarkOnTertiaryContainer = Color(0xFFF5E1A4)
-
-val DarkBackground = Color(0xFF201A17)
-val DarkOnBackground = Color(0xFFEDE0DA)
-val DarkSurface = Color(0xFF201A17)
-val DarkOnSurface = Color(0xFFEDE0DA)
-val DarkSurfaceVariant = Color(0xFF53433C)
-val DarkOnSurfaceVariant = Color(0xFFD8C2B8)
-val DarkOutline = Color(0xFFA08D84)
-val DarkOutlineVariant = Color(0xFF53433C)
-
-val DarkError = Color(0xFFFFB4AB)
-val DarkOnError = Color(0xFF690005)
-val DarkErrorContainer = Color(0xFF93000A)
-val DarkOnErrorContainer = Color(0xFFFFDAD6)
-
-val DarkInverseSurface = Color(0xFFEDE0DA)
-val DarkInverseOnSurface = Color(0xFF362F2B)
-val DarkInversePrimary = Color(0xFFB7410E)
-
-// ---- Semantic confidence accents (used by ConfidenceBadge) -----------------
-// Tuned to read on both cream and dark surfaces.
+// ---- Semantic confidence accents (used by ConfidenceBadge) ----
 val ConfidenceHigh = Color(0xFF2E7D32)
 val ConfidenceMedium = Color(0xFFB26A00)
 val ConfidenceLow = Color(0xFFC62828)

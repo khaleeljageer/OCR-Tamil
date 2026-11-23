@@ -1,82 +1,88 @@
 package com.jskaleel.vizhi_tamil.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.Shapes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import com.jskaleel.vizhi_tamil.domain.model.UiMode
 
-private val LightColors = lightColorScheme(
-    primary = LightPrimary,
-    onPrimary = LightOnPrimary,
-    primaryContainer = LightPrimaryContainer,
-    onPrimaryContainer = LightOnPrimaryContainer,
-    secondary = LightSecondary,
-    onSecondary = LightOnSecondary,
-    secondaryContainer = LightSecondaryContainer,
-    onSecondaryContainer = LightOnSecondaryContainer,
-    tertiary = LightTertiary,
-    onTertiary = LightOnTertiary,
-    tertiaryContainer = LightTertiaryContainer,
-    onTertiaryContainer = LightOnTertiaryContainer,
-    background = LightBackground,
-    onBackground = LightOnBackground,
-    surface = LightSurface,
-    onSurface = LightOnSurface,
-    surfaceVariant = LightSurfaceVariant,
-    onSurfaceVariant = LightOnSurfaceVariant,
-    outline = LightOutline,
-    outlineVariant = LightOutlineVariant,
-    error = LightError,
-    onError = LightOnError,
-    errorContainer = LightErrorContainer,
-    onErrorContainer = LightOnErrorContainer,
-    inverseSurface = LightInverseSurface,
-    inverseOnSurface = LightInverseOnSurface,
-    inversePrimary = LightInversePrimary,
-)
+/**
+ * Which experience is active plus the few tokens Material's ColorScheme has no slot
+ * for. Screens read this to pick their Standard or Accessible layout.
+ */
+@Immutable
+data class VizhiUi(
+    val mode: UiMode = UiMode.STANDARD,
+    val isDark: Boolean = false,
+    val highContrast: Boolean = false,
+    /** Background of the word being read aloud, and its text colour. */
+    val highlight: Color = HighlightWarm,
+    val onHighlight: Color = Color(0xFF331200),
+) {
+    val isAccessible: Boolean get() = mode == UiMode.ACCESSIBLE
+}
 
-private val DarkColors = darkColorScheme(
-    primary = DarkPrimary,
-    onPrimary = DarkOnPrimary,
-    primaryContainer = DarkPrimaryContainer,
-    onPrimaryContainer = DarkOnPrimaryContainer,
-    secondary = DarkSecondary,
-    onSecondary = DarkOnSecondary,
-    secondaryContainer = DarkSecondaryContainer,
-    onSecondaryContainer = DarkOnSecondaryContainer,
-    tertiary = DarkTertiary,
-    onTertiary = DarkOnTertiary,
-    tertiaryContainer = DarkTertiaryContainer,
-    onTertiaryContainer = DarkOnTertiaryContainer,
-    background = DarkBackground,
-    onBackground = DarkOnBackground,
-    surface = DarkSurface,
-    onSurface = DarkOnSurface,
-    surfaceVariant = DarkSurfaceVariant,
-    onSurfaceVariant = DarkOnSurfaceVariant,
-    outline = DarkOutline,
-    outlineVariant = DarkOutlineVariant,
-    error = DarkError,
-    onError = DarkOnError,
-    errorContainer = DarkErrorContainer,
-    onErrorContainer = DarkOnErrorContainer,
-    inverseSurface = DarkInverseSurface,
-    inverseOnSurface = DarkInverseOnSurface,
-    inversePrimary = DarkInversePrimary,
+val LocalVizhiUi = staticCompositionLocalOf { VizhiUi() }
+
+/** Accessible mode starts ~30% larger than Material's type scale before the user's size step. */
+const val ACCESSIBLE_BASE_TEXT_SCALE = 1.3f
+
+private val VizhiShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(28.dp),
 )
 
 @Composable
 fun VizhiTamilTheme(
+    uiMode: UiMode = UiMode.STANDARD,
     darkTheme: Boolean = isSystemInDarkTheme(),
-    content: @Composable () -> Unit
+    highContrast: Boolean = false,
+    textSizeMultiplier: Float = 1f,
+    content: @Composable () -> Unit,
 ) {
-    // Brand-locked (RustRed / Cream); no dynamic color by design.
-    val colorScheme = if (darkTheme) DarkColors else LightColors
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
+    // Brand-locked palettes; no dynamic colour by design.
+    val accessible = uiMode == UiMode.ACCESSIBLE
+    val useHighContrast = accessible && highContrast
+    val colorScheme = when {
+        useHighContrast && darkTheme -> HighContrastDarkColors
+        useHighContrast -> HighContrastLightColors
+        accessible && darkTheme -> AccessibleDarkColors
+        accessible -> AccessibleLightColors
+        darkTheme -> StandardDarkColors
+        else -> StandardLightColors
+    }
+    val ui = VizhiUi(
+        mode = uiMode,
+        isDark = darkTheme,
+        highContrast = useHighContrast,
+        highlight = when {
+            useHighContrast -> HighlightYellow
+            darkTheme -> HighlightWarmDark
+            else -> HighlightWarm
+        },
+        onHighlight = when {
+            useHighContrast -> Color.Black
+            darkTheme -> Color(0xFFFFDBC9)
+            else -> Color(0xFF331200)
+        },
     )
+    val typeScale = if (accessible) ACCESSIBLE_BASE_TEXT_SCALE * textSizeMultiplier else 1f
+
+    CompositionLocalProvider(LocalVizhiUi provides ui) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography.scaled(typeScale),
+            shapes = VizhiShapes,
+            content = content,
+        )
+    }
 }

@@ -1,6 +1,7 @@
 package com.jskaleel.vizhi_tamil
 
 import com.jskaleel.vizhi_tamil.core.model.OCRResult
+import com.jskaleel.vizhi_tamil.data.repository.PageProgress
 import com.jskaleel.vizhi_tamil.domain.model.ImageOCR
 import com.jskaleel.vizhi_tamil.domain.usecase.OCRUseCase
 import kotlinx.coroutines.flow.Flow
@@ -17,8 +18,12 @@ class FakeOCRUseCase(
         OCRResult.Success(ImageOCR("text", 90, "now", "/a.jpg", id = 42))
     var lastRecognizedPaths: List<String>? = null
 
-    override suspend fun recognizeAndSave(imagePaths: List<String>): OCRResult<ImageOCR> {
+    override suspend fun recognizeAndSave(
+        imagePaths: List<String>,
+        onProgress: PageProgress,
+    ): OCRResult<ImageOCR> {
         lastRecognizedPaths = imagePaths
+        imagePaths.indices.forEach { onProgress(it + 1, imagePaths.size) }
         return recognizeResult
     }
 

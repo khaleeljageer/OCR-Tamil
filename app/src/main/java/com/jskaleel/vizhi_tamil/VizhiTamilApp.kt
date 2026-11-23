@@ -1,13 +1,11 @@
 package com.jskaleel.vizhi_tamil
 
 import android.app.Application
-import com.jskaleel.vizhi_tamil.core.ocr.TrainedDataManager
 import dagger.hilt.android.HiltAndroidApp
 
+/**
+ * The bundled traineddata is copied into place during onboarding (see
+ * OnboardingViewModel) and lazily on the first scan, so no start-up work is needed.
+ */
 @HiltAndroidApp
-class VizhiTamilApp : Application() {
-    override fun onCreate() {
-        super.onCreate()
-        TrainedDataManager.scheduleCopyWork(this)
-    }
-}
+class VizhiTamilApp : Application()

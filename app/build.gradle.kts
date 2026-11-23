@@ -53,6 +53,12 @@ android {
         buildConfig = true
     }
 
+    androidResources {
+        // Tamil + English traineddata ship inside the APK/AAB; storing them uncompressed
+        // keeps the first-run copy to tessdata fast. No model is ever downloaded.
+        noCompress += "traineddata"
+    }
+
     detekt {
         toolVersion = libs.versions.detekt.get()
         config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
@@ -91,6 +97,7 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.appcompat)
     implementation(libs.hilt.android)
     implementation(libs.hilt.compose)
     ksp(libs.hilt.compiler)
@@ -113,7 +120,6 @@ dependencies {
     implementation(libs.lottie.compose)
     implementation(libs.coil.compose)
 
-    implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.datastore.preferences)
 
     // ML Kit document scanner
