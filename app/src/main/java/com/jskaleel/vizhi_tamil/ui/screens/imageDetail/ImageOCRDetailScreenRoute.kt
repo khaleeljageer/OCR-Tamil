@@ -16,6 +16,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jskaleel.vizhi_tamil.R
+import com.jskaleel.vizhi_tamil.domain.model.ScanPage
 import com.jskaleel.vizhi_tamil.ui.components.ConfirmDialog
 import com.jskaleel.vizhi_tamil.ui.components.ErrorState
 import com.jskaleel.vizhi_tamil.ui.components.LoadingIndicator
@@ -23,6 +24,7 @@ import com.jskaleel.vizhi_tamil.ui.components.LocalAppSettings
 import com.jskaleel.vizhi_tamil.ui.components.LocalSpeechController
 import com.jskaleel.vizhi_tamil.ui.components.currentUiLocale
 import com.jskaleel.vizhi_tamil.ui.components.notifyUser
+import com.jskaleel.vizhi_tamil.ui.components.rememberReaderZoom
 import com.jskaleel.vizhi_tamil.ui.theme.LocalVizhiUi
 
 /** Event handlers for both detail layouts. */
@@ -36,6 +38,8 @@ data class DetailActions(
     val onShareText: () -> Unit,
     val onExport: () -> Unit,
     val onStartEdit: () -> Unit,
+    val onStartEditPage: (Int) -> Unit,
+    val onPlayPausePage: (ScanPage) -> Unit,
     val onCancelEdit: () -> Unit,
     val onSave: (String) -> Unit,
     val onDelete: () -> Unit,
@@ -50,6 +54,8 @@ fun ImageOCRDetailScreenRoute(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val playback by viewModel.playback.collectAsStateWithLifecycle()
     val speed by viewModel.readingSpeed.collectAsStateWithLifecycle()
+    val readerScale by viewModel.readerTextScale.collectAsStateWithLifecycle()
+    val zoom = rememberReaderZoom(readerScale, viewModel::onReaderTextScaleChange)
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     val accessible = LocalVizhiUi.current.isAccessible
@@ -95,14 +101,17 @@ fun ImageOCRDetailScreenRoute(
                 onShareText = { context.shareText(text) },
                 onExport = viewModel::onExport,
                 onStartEdit = viewModel::onStartEdit,
+                onStartEditPage = viewModel::onStartEditPage,
+                onPlayPausePage = viewModel::onPlayPausePage,
                 onCancelEdit = viewModel::onCancelEdit,
                 onSave = viewModel::onSaveEdit,
                 onDelete = { confirmDelete = true },
             )
-            if (accessible) {
-                AccessibleDetail(state, playback, speed, actions)
-            } else {
-                StandardDetail(state, playback, speed, actions)
+            when {
+                state.scan.isPaged && accessible -> PagedAccessibleDetail(state, playback, speed, zoom, actions)
+                state.scan.isPaged -> PagedStandardDetail(state, playback, speed, zoom, actions)
+                accessible -> AccessibleDetail(state, playback, speed, zoom, actions)
+                else -> StandardDetail(state, playback, speed, zoom, actions)
             }
         }
     }

@@ -18,6 +18,17 @@ data class RecentScan(
     @ColumnInfo(name = "accuracy")
     val accuracy: Int,
 
+    @ColumnInfo(name = "is_pdf", defaultValue = "0")
+    val isPdf: Boolean = false,
+
+    /** PDF only: page image paths, newline-separated (see ScanPageCodec). */
+    @ColumnInfo(name = "page_images", defaultValue = "")
+    val pageImages: String = "",
+
+    /** PDF only: each page's "start:end" slice of [text], ';'-separated. */
+    @ColumnInfo(name = "page_ranges", defaultValue = "")
+    val pageRanges: String = "",
+
     @ColumnInfo(name = "id")
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0

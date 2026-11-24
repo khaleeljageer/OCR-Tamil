@@ -20,6 +20,7 @@ class FakeOCRUseCase(
 
     override suspend fun recognizeAndSave(
         imagePaths: List<String>,
+        isPdf: Boolean,
         onProgress: PageProgress,
     ): OCRResult<ImageOCR> {
         lastRecognizedPaths = imagePaths
@@ -31,6 +32,10 @@ class FakeOCRUseCase(
 
     override suspend fun updateScanText(id: Int, text: String) {
         scans.value = scans.value.map { if (it.id == id) it.copy(text = text) else it }
+    }
+
+    override suspend fun updateScanPages(scan: ImageOCR) {
+        scans.value = scans.value.map { if (it.id == scan.id) scan else it }
     }
 
     override fun getRecentScans(): Flow<List<ImageOCR>> = scans

@@ -14,7 +14,19 @@ data class AppSettings(
     val readingSpeed: ReadingSpeed = ReadingSpeed.NORMAL,
     val screenNarration: Boolean = true,
     val highContrast: Boolean = false,
+    /** Size of the recognised text on the reader screen, independent of [textSize]. */
+    val readerTextScale: Float = ReaderTextScale.DEFAULT,
 )
+
+/** Bounds for the reader-only text size (A− / A+, slider and pinch-to-zoom). */
+object ReaderTextScale {
+    const val DEFAULT = 1f
+    const val MIN = 0.7f
+    const val MAX = 2f
+    const val STEP = 0.1f
+
+    fun clamp(scale: Float): Float = scale.coerceIn(MIN, MAX)
+}
 
 /**
  * Which of the two app experiences the user picked during onboarding.
@@ -31,13 +43,14 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 enum class TextSize(val multiplier: Float) {
     SMALL(0.9f),
     DEFAULT(1f),
-    LARGE(1.15f),
-    LARGEST(1.3f),
+    LARGE(1.2f),
+    LARGER(1.45f),
+    LARGEST(1.7f),
 }
 
 /** Read-aloud speed; [rate] is passed to TextToSpeech.setSpeechRate. */
 enum class ReadingSpeed(val rate: Float) {
-    SLOW(0.7f),
+    SLOW(0.5f),
     NORMAL(1f),
-    FAST(1.4f),
+    FAST(2f),
 }

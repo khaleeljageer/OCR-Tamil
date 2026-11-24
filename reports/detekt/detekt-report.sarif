@@ -4,6 +4,952 @@
   "runs": [
     {
       "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/navigation/NavigationHost.kt"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 23,
+                  "startColumn": 5,
+                  "startLine": 23
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function NavigationHost is too long (67). The maximum length is 60."
+          },
+          "ruleId": "detekt.complexity.LongMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/theme/Theme.kt"
+                },
+                "region": {
+                  "endColumn": 20,
+                  "endLine": 48,
+                  "startColumn": 5,
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function VizhiTamilTheme appears to be too complex based on Cyclomatic Complexity (complexity: 17). Defined complexity threshold for methods is set to '15'"
+          },
+          "ruleId": "detekt.complexity.CyclomaticComplexMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/ConfirmDialog.kt"
+                },
+                "region": {
+                  "endColumn": 2,
+                  "endLine": 19,
+                  "startColumn": 18,
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function ConfirmDialog(title: String, message: String, confirmLabel: String, dismissLabel: String, onConfirm: () -> Unit, onDismiss: () -> Unit, destructive: Boolean) has too many parameters. The current threshold is set to 6."
+          },
+          "ruleId": "detekt.complexity.LongParameterList"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/Accessible.kt"
+                },
+                "region": {
+                  "endColumn": 2,
+                  "endLine": 67,
+                  "startColumn": 20,
+                  "startLine": 58
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function RoundIconButton(icon: ImageVector, contentDescription: String, onClick: () -> Unit, modifier: Modifier, size: Dp, containerColor: Color, contentColor: Color, outlined: Boolean) has too many parameters. The current threshold is set to 6."
+          },
+          "ruleId": "detekt.complexity.LongParameterList"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/Accessible.kt"
+                },
+                "region": {
+                  "endColumn": 2,
+                  "endLine": 92,
+                  "startColumn": 18,
+                  "startLine": 84
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function BigActionCard(icon: ImageVector, title: String, description: String, onClick: () -> Unit, iconContainer: Color, iconContent: Color, modifier: Modifier) has too many parameters. The current threshold is set to 6."
+          },
+          "ruleId": "detekt.complexity.LongParameterList"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/Accessible.kt"
+                },
+                "region": {
+                  "endColumn": 2,
+                  "endLine": 142,
+                  "startColumn": 24,
+                  "startLine": 135
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function SegmentedChoice(options: List<T>, selected: T, label: @Composable (T) -> String, onSelect: (T) -> Unit, modifier: Modifier, minHeight: Dp) has too many parameters. The current threshold is set to 6."
+          },
+          "ruleId": "detekt.complexity.LongParameterList"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/ScanItems.kt"
+                },
+                "region": {
+                  "endColumn": 2,
+                  "endLine": 57,
+                  "startColumn": 20,
+                  "startLine": 50
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function StandardScanRow(scan: ImageOCR, onClick: () -> Unit, modifier: Modifier, selected: Boolean, onLongClick: (() -> Unit)?, onDelete: (() -> Unit)?) has too many parameters. The current threshold is set to 6."
+          },
+          "ruleId": "detekt.complexity.LongParameterList"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/history/HistoryScreen.kt"
+                },
+                "region": {
+                  "endColumn": 28,
+                  "endLine": 108,
+                  "startColumn": 13,
+                  "startLine": 108
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function StandardHistory is too long (62). The maximum length is 60."
+          },
+          "ruleId": "detekt.complexity.LongMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/home/StandardHome.kt"
+                },
+                "region": {
+                  "endColumn": 2,
+                  "endLine": 66,
+                  "startColumn": 17,
+                  "startLine": 59
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function StandardHome(recent: List<ImageOCR>?, processing: ProcessingState?, launchers: ScanLaunchers, onCancelProcessing: () -> Unit, onOpenScan: (Int) -> Unit, onOpenHistory: () -> Unit) has too many parameters. The current threshold is set to 6."
+          },
+          "ruleId": "detekt.complexity.LongParameterList"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/home/StandardHome.kt"
+                },
+                "region": {
+                  "endColumn": 17,
+                  "endLine": 59,
+                  "startColumn": 5,
+                  "startLine": 59
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function StandardHome is too long (115). The maximum length is 60."
+          },
+          "ruleId": "detekt.complexity.LongMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/home/HomeScreenRoute.kt"
+                },
+                "region": {
+                  "endColumn": 2,
+                  "endLine": 24,
+                  "startColumn": 20,
+                  "startLine": 17
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function HomeScreenRoute(onOpenDetail: (scanId: Int, autoPlay: Boolean) -> Unit, onOpenHistory: () -> Unit, onOpenSettings: () -> Unit, launchCameraRequest: Boolean, onCameraRequestHandled: () -> Unit, viewModel: HomeViewModel) has too many parameters. The current threshold is set to 6."
+          },
+          "ruleId": "detekt.complexity.LongParameterList"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/home/AccessibleHome.kt"
+                },
+                "region": {
+                  "endColumn": 2,
+                  "endLine": 52,
+                  "startColumn": 19,
+                  "startLine": 45
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function AccessibleHome(processing: ProcessingState?, launchers: ScanLaunchers, onCancelProcessing: () -> Unit, onOpenHistory: () -> Unit, onOpenSettings: () -> Unit, settingsViewModel: SettingsViewModel) has too many parameters. The current threshold is set to 6."
+          },
+          "ruleId": "detekt.complexity.LongParameterList"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/home/AccessibleHome.kt"
+                },
+                "region": {
+                  "endColumn": 36,
+                  "endLine": 72,
+                  "startColumn": 25,
+                  "startLine": 72
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function HomeActions is too long (105). The maximum length is 60."
+          },
+          "ruleId": "detekt.complexity.LongMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/about/AboutScreen.kt"
+                },
+                "region": {
+                  "endColumn": 22,
+                  "endLine": 117,
+                  "startColumn": 13,
+                  "startLine": 117
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function AboutBody is too long (75). The maximum length is 60."
+          },
+          "ruleId": "detekt.complexity.LongMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/settings/SettingsScreen.kt"
+                },
+                "region": {
+                  "endColumn": 25,
+                  "endLine": 317,
+                  "startColumn": 13,
+                  "startLine": 317
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function TextSizeCard is too long (61). The maximum length is 60."
+          },
+          "ruleId": "detekt.complexity.LongMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/settings/SettingsScreen.kt"
+                },
+                "region": {
+                  "endColumn": 25,
+                  "endLine": 211,
+                  "startColumn": 13,
+                  "startLine": 211
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function ViewModeCard is too long (71). The maximum length is 60."
+          },
+          "ruleId": "detekt.complexity.LongMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/settings/SettingsScreen.kt"
+                },
+                "region": {
+                  "endColumn": 31,
+                  "endLine": 145,
+                  "startColumn": 13,
+                  "startLine": 145
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function AccessibleSettings is too long (60). The maximum length is 60."
+          },
+          "ruleId": "detekt.complexity.LongMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/settings/SettingsScreen.kt"
+                },
+                "region": {
+                  "endColumn": 53,
+                  "endLine": 1,
+                  "startColumn": 1,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "File '/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/settings/SettingsScreen.kt' with '11' functions detected. Defined threshold inside files is set to '11'"
+          },
+          "ruleId": "detekt.complexity.TooManyFunctions"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/onboarding/OnboardingScreen.kt"
+                },
+                "region": {
+                  "endColumn": 24,
+                  "endLine": 141,
+                  "startColumn": 13,
+                  "startLine": 141
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function WelcomeStep is too long (65). The maximum length is 60."
+          },
+          "ruleId": "detekt.complexity.LongMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/onboarding/VoiceSetupContent.kt"
+                },
+                "region": {
+                  "endColumn": 2,
+                  "endLine": 144,
+                  "startColumn": 22,
+                  "startLine": 136
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function SetupStep(title: String, done: Boolean, busy: Boolean, status: String, actionLabel: String?, onAction: () -> Unit, actionEnabled: Boolean) has too many parameters. The current threshold is set to 6."
+          },
+          "ruleId": "detekt.complexity.LongParameterList"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/onboarding/VoiceSetupContent.kt"
+                },
+                "region": {
+                  "endColumn": 22,
+                  "endLine": 43,
+                  "startColumn": 5,
+                  "startLine": 43
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function VoiceSetupContent is too long (82). The maximum length is 60."
+          },
+          "ruleId": "detekt.complexity.LongMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreens.kt"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 80,
+                  "startColumn": 5,
+                  "startLine": 80
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function StandardDetail is too long (102). The maximum length is 60."
+          },
+          "ruleId": "detekt.complexity.LongMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreens.kt"
+                },
+                "region": {
+                  "endColumn": 56,
+                  "endLine": 1,
+                  "startColumn": 1,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "File '/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreens.kt' with '11' functions detected. Defined threshold inside files is set to '11'"
+          },
+          "ruleId": "detekt.complexity.TooManyFunctions"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreenRoute.kt"
+                },
+                "region": {
+                  "endColumn": 30,
+                  "endLine": 49,
+                  "startColumn": 5,
+                  "startLine": 49
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function ImageOCRDetailScreenRoute is too long (76). The maximum length is 60."
+          },
+          "ruleId": "detekt.complexity.LongMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailViewModel.kt"
+                },
+                "region": {
+                  "endColumn": 30,
+                  "endLine": 33,
+                  "startColumn": 7,
+                  "startLine": 33
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Class 'ImageOCRDetailViewModel' with '17' functions detected. Defined threshold inside classes is set to '11'"
+          },
+          "ruleId": "detekt.complexity.TooManyFunctions"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/tts/SpeechController.kt"
+                },
+                "region": {
+                  "endColumn": 23,
+                  "endLine": 39,
+                  "startColumn": 7,
+                  "startLine": 39
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Class 'SpeechController' with '14' functions detected. Defined threshold inside classes is set to '11'"
+          },
+          "ruleId": "detekt.complexity.TooManyFunctions"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt"
+                },
+                "region": {
+                  "endColumn": 28,
+                  "endLine": 94,
+                  "startColumn": 17,
+                  "startLine": 94
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The function decodeImage appears to be too complex based on Cyclomatic Complexity (complexity: 18). Defined complexity threshold for methods is set to '15'"
+          },
+          "ruleId": "detekt.complexity.CyclomaticComplexMethod"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/ScanItems.kt"
+                },
+                "region": {
+                  "endColumn": 97,
+                  "endLine": 69,
+                  "startColumn": 96,
+                  "startLine": 69
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Missing newline after \";\""
+          },
+          "ruleId": "detekt.formatting.Wrapping"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/ScanItems.kt"
+                },
+                "region": {
+                  "endColumn": 97,
+                  "endLine": 135,
+                  "startColumn": 96,
+                  "startLine": 135
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Missing newline after \";\""
+          },
+          "ruleId": "detekt.formatting.Wrapping"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreenRoute.kt"
+                },
+                "region": {
+                  "endColumn": 72,
+                  "endLine": 73,
+                  "startColumn": 71,
+                  "startLine": 73
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Argument should be on a separate line (unless all arguments can fit a single line)"
+          },
+          "ruleId": "detekt.formatting.ArgumentListWrapping"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreenRoute.kt"
+                },
+                "region": {
+                  "endColumn": 80,
+                  "endLine": 73,
+                  "startColumn": 79,
+                  "startLine": 73
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Argument should be on a separate line (unless all arguments can fit a single line)"
+          },
+          "ruleId": "detekt.formatting.ArgumentListWrapping"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreenRoute.kt"
+                },
+                "region": {
+                  "endColumn": 89,
+                  "endLine": 73,
+                  "startColumn": 88,
+                  "startLine": 73
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Argument should be on a separate line (unless all arguments can fit a single line)"
+          },
+          "ruleId": "detekt.formatting.ArgumentListWrapping"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt"
+                },
+                "region": {
+                  "endColumn": 23,
+                  "endLine": 122,
+                  "startColumn": 22,
+                  "startLine": 122
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Argument should be on a separate line (unless all arguments can fit a single line)"
+          },
+          "ruleId": "detekt.formatting.ArgumentListWrapping"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt"
+                },
+                "region": {
+                  "endColumn": 26,
+                  "endLine": 122,
+                  "startColumn": 25,
+                  "startLine": 122
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Argument should be on a separate line (unless all arguments can fit a single line)"
+          },
+          "ruleId": "detekt.formatting.ArgumentListWrapping"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt"
+                },
+                "region": {
+                  "endColumn": 29,
+                  "endLine": 122,
+                  "startColumn": 28,
+                  "startLine": 122
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Argument should be on a separate line (unless all arguments can fit a single line)"
+          },
+          "ruleId": "detekt.formatting.ArgumentListWrapping"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt"
+                },
+                "region": {
+                  "endColumn": 44,
+                  "endLine": 122,
+                  "startColumn": 43,
+                  "startLine": 122
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Argument should be on a separate line (unless all arguments can fit a single line)"
+          },
+          "ruleId": "detekt.formatting.ArgumentListWrapping"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt"
+                },
+                "region": {
+                  "endColumn": 55,
+                  "endLine": 123,
+                  "startColumn": 54,
+                  "startLine": 123
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Argument should be on a separate line (unless all arguments can fit a single line)"
+          },
+          "ruleId": "detekt.formatting.ArgumentListWrapping"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/theme/Theme.kt"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 20,
+                  "startColumn": 12,
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The file name 'Theme' does not match the name of the single top-level declaration 'VizhiUi'."
+          },
+          "ruleId": "detekt.naming.MatchingDeclarationName"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/ReaderText.kt"
+                },
+                "region": {
+                  "endColumn": 25,
+                  "endLine": 27,
+                  "startColumn": 7,
+                  "startLine": 27
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The file name 'ReaderText' does not match the name of the single top-level declaration 'ReaderScrollAnchor'."
+          },
+          "ruleId": "detekt.naming.MatchingDeclarationName"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/ProcessingContent.kt"
+                },
+                "region": {
+                  "endColumn": 27,
+                  "endLine": 28,
+                  "startColumn": 12,
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The file name 'ProcessingContent' does not match the name of the single top-level declaration 'ProcessingState'."
+          },
+          "ruleId": "detekt.naming.MatchingDeclarationName"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreenRoute.kt"
+                },
+                "region": {
+                  "endColumn": 25,
+                  "endLine": 31,
+                  "startColumn": 12,
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The file name 'ImageOCRDetailScreenRoute' does not match the name of the single top-level declaration 'DetailActions'."
+          },
+          "ruleId": "detekt.naming.MatchingDeclarationName"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/tts/SpeechController.kt"
+                },
+                "region": {
+                  "endColumn": 32,
+                  "endLine": 348,
+                  "startColumn": 21,
+                  "startLine": 348
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Function parseReadId has 5 return statements which exceeds the limit of 2."
+          },
+          "ruleId": "detekt.style.ReturnCount"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt"
+                },
+                "region": {
+                  "endColumn": 28,
+                  "endLine": 94,
+                  "startColumn": 17,
+                  "startLine": 94
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Function decodeImage has 4 return statements which exceeds the limit of 2."
+          },
+          "ruleId": "detekt.style.ReturnCount"
+        }
       ],
       "tool": {
         "driver": {

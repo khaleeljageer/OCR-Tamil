@@ -21,6 +21,9 @@ interface RecentScanDao {
     @Query("UPDATE recent_scan SET text = :text WHERE id = :id")
     suspend fun updateText(id: Int, text: String)
 
+    @Query("UPDATE recent_scan SET text = :text, page_ranges = :pageRanges WHERE id = :id")
+    suspend fun updateTextAndPages(id: Int, text: String, pageRanges: String)
+
     @Query("delete from recent_scan where time_stamp =:timeStamp")
     suspend fun deleteScan(timeStamp: Long)
 

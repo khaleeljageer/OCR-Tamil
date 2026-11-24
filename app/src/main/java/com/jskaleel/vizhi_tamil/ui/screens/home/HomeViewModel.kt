@@ -56,7 +56,7 @@ class HomeViewModel @Inject constructor(
 
     fun onPhotosPicked(uris: List<Uri>) = process { imageImporter.importImages(uris) }
 
-    fun onPdfPicked(uri: Uri) = process {
+    fun onPdfPicked(uri: Uri) = process(isPdf = true) {
         val pages = imageImporter.renderPdf(uri)
         if (pages.truncated) {
             _events.send(HomeEvent.ShowMessage(R.string.pdf_truncated, ImageImporter.MAX_PDF_PAGES))
@@ -70,7 +70,7 @@ class HomeViewModel @Inject constructor(
         _processing.value = null
     }
 
-    private fun process(source: suspend () -> List<String>) {
+    private fun process(isPdf: Boolean = false, source: suspend () -> List<String>) {
         if (job?.isActive == true) return
         job = viewModelScope.launch {
             _processing.value = ProcessingState()
@@ -88,7 +88,7 @@ class HomeViewModel @Inject constructor(
                 _events.send(HomeEvent.ShowMessage(R.string.error_open_file))
                 return@launch
             }
-            val result = ocrUseCase.recognizeAndSave(paths) { page, total ->
+            val result = ocrUseCase.recognizeAndSave(paths, isPdf) { page, total ->
                 _processing.value = ProcessingState(ProcessingState.Stage.RECOGNIZING, page, total)
             }
             _processing.value = null

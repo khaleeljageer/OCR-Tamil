@@ -32,6 +32,7 @@ fun TextSize.label(): String = stringResource(
         TextSize.SMALL -> R.string.text_size_small
         TextSize.DEFAULT -> R.string.text_size_default
         TextSize.LARGE -> R.string.text_size_large
+        TextSize.LARGER -> R.string.text_size_larger
         TextSize.LARGEST -> R.string.text_size_largest
     },
 )

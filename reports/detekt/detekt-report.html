@@ -157,11 +157,11 @@
 
 <div>
   <ul>
-    <li>190 number of properties</li>
-    <li>146 number of functions</li>
-    <li>61 number of classes</li>
-    <li>24 number of packages</li>
-    <li>46 number of kt files</li>
+    <li>468 number of properties</li>
+    <li>314 number of functions</li>
+    <li>93 number of classes</li>
+    <li>27 number of packages</li>
+    <li>68 number of kt files</li>
   </ul>
 </div>
 
@@ -170,25 +170,502 @@
 
 <div>
   <ul>
-    <li>3,201 lines of code (loc)</li>
-    <li>2,791 source lines of code (sloc)</li>
-    <li>1,829 logical lines of code (lloc)</li>
-    <li>84 comment lines of code (cloc)</li>
-    <li>265 cyclomatic complexity (mcc)</li>
-    <li>130 cognitive complexity</li>
-    <li>0 number of total code smells</li>
-    <li>3% comment source ratio</li>
+    <li>8,374 lines of code (loc)</li>
+    <li>7,391 source lines of code (sloc)</li>
+    <li>5,029 logical lines of code (lloc)</li>
+    <li>357 comment lines of code (cloc)</li>
+    <li>728 cyclomatic complexity (mcc)</li>
+    <li>585 cognitive complexity</li>
+    <li>43 number of total code smells</li>
+    <li>4% comment source ratio</li>
     <li>144 mcc per 1,000 lloc</li>
-    <li>0 code smells per 1,000 lloc</li>
+    <li>8 code smells per 1,000 lloc</li>
   </ul>
 </div>
 
 
 <h2>Findings</h2>
-<div>Total: 0</div>
+<div>Total: 43
+  <h3>complexity: 27</h3>
+  <details id="CyclomaticComplexMethod" open="open">
+    <summary class="rule-container"><span class="rule">CyclomaticComplexMethod: 2 </span><span class="description">Prefer splitting up complex methods into smaller, easier to test methods.</span></summary>
+<a href="https://detekt.dev/docs/rules/complexity#cyclomaticcomplexmethod">Documentation</a>
+    <ul>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt:94:17</span><span class="message">The function decodeImage appears to be too complex based on Cyclomatic Complexity (complexity: 18). Defined complexity threshold for methods is set to '15'</span>
+        <pre><code><span class="lineno">  91 </span>        }
+<span class="lineno">  92 </span>    }
+<span class="lineno">  93 </span>
+<span class="lineno">  94 </span>    private fun <span class="error">decodeImage</span>(uri: Uri): Bitmap? {
+<span class="lineno">  95 </span>        val resolver = context.contentResolver
+<span class="lineno">  96 </span>        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+<span class="lineno">  97 </span>        resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/theme/Theme.kt:48:5</span><span class="message">The function VizhiTamilTheme appears to be too complex based on Cyclomatic Complexity (complexity: 17). Defined complexity threshold for methods is set to '15'</span>
+        <pre><code><span class="lineno">  45 </span>)
+<span class="lineno">  46 </span>
+<span class="lineno">  47 </span>@Composable
+<span class="lineno">  48 </span>fun <span class="error">VizhiTamilTheme</span>(
+<span class="lineno">  49 </span>    uiMode: UiMode = UiMode.STANDARD,
+<span class="lineno">  50 </span>    darkTheme: Boolean = isSystemInDarkTheme(),
+<span class="lineno">  51 </span>    highContrast: Boolean = false,
+</code></pre>
+      </li>
+    </ul>
+  </details>
+  <details id="LongMethod" open="open">
+    <summary class="rule-container"><span class="rule">LongMethod: 12 </span><span class="description">One method should have one responsibility. Long methods tend to handle many things at once. Prefer smaller methods to make them easier to understand.</span></summary>
+<a href="https://detekt.dev/docs/rules/complexity#longmethod">Documentation</a>
+    <ul>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/navigation/NavigationHost.kt:23:5</span><span class="message">The function NavigationHost is too long (67). The maximum length is 60.</span>
+        <pre><code><span class="lineno">  20 </span>private const val KEY_LAUNCH_CAMERA = &quot;launch_camera&quot;
+<span class="lineno">  21 </span>
+<span class="lineno">  22 </span>@Composable
+<span class="lineno">  23 </span>fun <span class="error">NavigationHost</span>(
+<span class="lineno">  24 </span>    navController: NavHostController,
+<span class="lineno">  25 </span>    modifier: Modifier = Modifier,
+<span class="lineno">  26 </span>) {
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/about/AboutScreen.kt:117:13</span><span class="message">The function AboutBody is too long (75). The maximum length is 60.</span>
+        <pre><code><span class="lineno"> 114 </span>}
+<span class="lineno"> 115 </span>
+<span class="lineno"> 116 </span>@Composable
+<span class="lineno"> 117 </span>private fun <span class="error">AboutBody</span>(links: AboutLinks, modifier: Modifier = Modifier) {
+<span class="lineno"> 118 </span>    Column(
+<span class="lineno"> 119 </span>        modifier = modifier
+<span class="lineno"> 120 </span>            .fillMaxSize()
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/history/HistoryScreen.kt:108:13</span><span class="message">The function StandardHistory is too long (62). The maximum length is 60.</span>
+        <pre><code><span class="lineno"> 105 </span>
+<span class="lineno"> 106 </span>@OptIn(ExperimentalMaterial3Api::class)
+<span class="lineno"> 107 </span>@Composable
+<span class="lineno"> 108 </span>private fun <span class="error">StandardHistory</span>(
+<span class="lineno"> 109 </span>    uiState: HistoryUiState,
+<span class="lineno"> 110 </span>    viewModel: HistoryViewModel,
+<span class="lineno"> 111 </span>    onOpenScan: (Int) -&gt; Unit,
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/home/AccessibleHome.kt:72:25</span><span class="message">The function HomeActions is too long (105). The maximum length is 60.</span>
+        <pre><code><span class="lineno">  69 </span>}
+<span class="lineno">  70 </span>
+<span class="lineno">  71 </span>@Composable
+<span class="lineno">  72 </span>private fun ColumnScope.<span class="error">HomeActions</span>(
+<span class="lineno">  73 </span>    settingsViewModel: SettingsViewModel,
+<span class="lineno">  74 </span>    textSize: TextSize,
+<span class="lineno">  75 </span>    launchers: ScanLaunchers,
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/home/StandardHome.kt:59:5</span><span class="message">The function StandardHome is too long (115). The maximum length is 60.</span>
+        <pre><code><span class="lineno">  56 </span>/** Material 3 home: hero camera card, photo/PDF tiles and recent scans. */
+<span class="lineno">  57 </span>@OptIn(ExperimentalMaterial3Api::class)
+<span class="lineno">  58 </span>@Composable
+<span class="lineno">  59 </span>fun <span class="error">StandardHome</span>(
+<span class="lineno">  60 </span>    recent: List&lt;ImageOCR&gt;?,
+<span class="lineno">  61 </span>    processing: ProcessingState?,
+<span class="lineno">  62 </span>    launchers: ScanLaunchers,
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreenRoute.kt:49:5</span><span class="message">The function ImageOCRDetailScreenRoute is too long (76). The maximum length is 60.</span>
+        <pre><code><span class="lineno">  46 </span>)
+<span class="lineno">  47 </span>
+<span class="lineno">  48 </span>@Composable
+<span class="lineno">  49 </span>fun <span class="error">ImageOCRDetailScreenRoute</span>(
+<span class="lineno">  50 </span>    onBack: () -&gt; Unit,
+<span class="lineno">  51 </span>    onNewScan: () -&gt; Unit,
+<span class="lineno">  52 </span>    viewModel: ImageOCRDetailViewModel = hiltViewModel(),
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreens.kt:80:5</span><span class="message">The function StandardDetail is too long (102). The maximum length is 60.</span>
+        <pre><code><span class="lineno">  77 </span>
+<span class="lineno">  78 </span>@OptIn(ExperimentalMaterial3Api::class)
+<span class="lineno">  79 </span>@Composable
+<span class="lineno">  80 </span>fun <span class="error">StandardDetail</span>(
+<span class="lineno">  81 </span>    content: ImageOCRDetailUiState.Content,
+<span class="lineno">  82 </span>    playback: SpeechController.Playback,
+<span class="lineno">  83 </span>    speed: ReadingSpeed,
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/onboarding/OnboardingScreen.kt:141:13</span><span class="message">The function WelcomeStep is too long (65). The maximum length is 60.</span>
+        <pre><code><span class="lineno"> 138 </span>}
+<span class="lineno"> 139 </span>
+<span class="lineno"> 140 </span>@Composable
+<span class="lineno"> 141 </span>private fun <span class="error">WelcomeStep</span>(
+<span class="lineno"> 142 </span>    onSpeak: (String, java.util.Locale) -&gt; Unit,
+<span class="lineno"> 143 </span>    onContinue: () -&gt; Unit,
+<span class="lineno"> 144 </span>) {
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/onboarding/VoiceSetupContent.kt:43:5</span><span class="message">The function VoiceSetupContent is too long (82). The maximum length is 60.</span>
+        <pre><code><span class="lineno">  40 </span> * exactly the right screen, and the list re-checks itself when the user returns.
+<span class="lineno">  41 </span> */
+<span class="lineno">  42 </span>@Composable
+<span class="lineno">  43 </span>fun <span class="error">VoiceSetupContent</span>(
+<span class="lineno">  44 </span>    state: VoiceSetupUiState,
+<span class="lineno">  45 </span>    onRefresh: () -&gt; Unit,
+<span class="lineno">  46 </span>    onRetryOcr: () -&gt; Unit,
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/settings/SettingsScreen.kt:145:13</span><span class="message">The function AccessibleSettings is too long (60). The maximum length is 60.</span>
+        <pre><code><span class="lineno"> 142 </span>}
+<span class="lineno"> 143 </span>
+<span class="lineno"> 144 </span>@Composable
+<span class="lineno"> 145 </span>private fun <span class="error">AccessibleSettings</span>(settings: AppSettings, actions: SettingsActions, onBack: () -&gt; Unit) {
+<span class="lineno"> 146 </span>    Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
+<span class="lineno"> 147 </span>        Column(modifier = Modifier.statusBarsPadding()) {
+<span class="lineno"> 148 </span>            AccessibleHeader(
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/settings/SettingsScreen.kt:211:13</span><span class="message">The function ViewModeCard is too long (71). The maximum length is 60.</span>
+        <pre><code><span class="lineno"> 208 </span> * switching to the other one will do.
+<span class="lineno"> 209 </span> */
+<span class="lineno"> 210 </span>@Composable
+<span class="lineno"> 211 </span>private fun <span class="error">ViewModeCard</span>(current: UiMode, onChange: (UiMode) -&gt; Unit) {
+<span class="lineno"> 212 </span>    var confirming by rememberSaveable { mutableStateOf(false) }
+<span class="lineno"> 213 </span>    val other = if (current == UiMode.STANDARD) UiMode.ACCESSIBLE else UiMode.STANDARD
+<span class="lineno"> 214 </span>    val context = LocalContext.current
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/settings/SettingsScreen.kt:317:13</span><span class="message">The function TextSizeCard is too long (61). The maximum length is 60.</span>
+        <pre><code><span class="lineno"> 314 </span>}
+<span class="lineno"> 315 </span>
+<span class="lineno"> 316 </span>@Composable
+<span class="lineno"> 317 </span>private fun <span class="error">TextSizeCard</span>(size: TextSize, onStep: (Int) -&gt; Unit) {
+<span class="lineno"> 318 </span>    val stepDescription = stringResource(
+<span class="lineno"> 319 </span>        R.string.text_size_state,
+<span class="lineno"> 320 </span>        size.label(),
+</code></pre>
+      </li>
+    </ul>
+  </details>
+  <details id="LongParameterList" open="open">
+    <summary class="rule-container"><span class="rule">LongParameterList: 9 </span><span class="description">The more parameters a function has the more complex it is. Long parameter lists are often used to control complex algorithms and violate the Single Responsibility Principle. Prefer functions with short parameter lists.</span></summary>
+<a href="https://detekt.dev/docs/rules/complexity#longparameterlist">Documentation</a>
+    <ul>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/Accessible.kt:58:20</span><span class="message">The function RoundIconButton(icon: ImageVector, contentDescription: String, onClick: () -&gt; Unit, modifier: Modifier, size: Dp, containerColor: Color, contentColor: Color, outlined: Boolean) has too many parameters. The current threshold is set to 6.</span>
+        <pre><code><span class="lineno">  55 </span>
+<span class="lineno">  56 </span>/** Round icon-only button with a large (56dp default) touch target. */
+<span class="lineno">  57 </span>@Composable
+<span class="lineno">  58 </span>fun RoundIconButton<span class="error">(</span>
+<span class="lineno">  59 </span><span class="error">    icon: ImageVector,</span>
+<span class="lineno">  60 </span><span class="error">    contentDescription: String,</span>
+<span class="lineno">  61 </span><span class="error">    onClick: () -&gt; Unit,</span>
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/Accessible.kt:84:18</span><span class="message">The function BigActionCard(icon: ImageVector, title: String, description: String, onClick: () -&gt; Unit, iconContainer: Color, iconContent: Color, modifier: Modifier) has too many parameters. The current threshold is set to 6.</span>
+        <pre><code><span class="lineno">  81 </span>
+<span class="lineno">  82 </span>/** Accessible-mode action card: big icon disc, title and one-line description. */
+<span class="lineno">  83 </span>@Composable
+<span class="lineno">  84 </span>fun BigActionCard<span class="error">(</span>
+<span class="lineno">  85 </span><span class="error">    icon: ImageVector,</span>
+<span class="lineno">  86 </span><span class="error">    title: String,</span>
+<span class="lineno">  87 </span><span class="error">    description: String,</span>
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/Accessible.kt:135:24</span><span class="message">The function SegmentedChoice(options: List&lt;T&gt;, selected: T, label: @Composable (T) -&gt; String, onSelect: (T) -&gt; Unit, modifier: Modifier, minHeight: Dp) has too many parameters. The current threshold is set to 6.</span>
+        <pre><code><span class="lineno"> 132 </span> * a radio group so the selected option is announced.
+<span class="lineno"> 133 </span> */
+<span class="lineno"> 134 </span>@Composable
+<span class="lineno"> 135 </span>fun &lt;T&gt; SegmentedChoice<span class="error">(</span>
+<span class="lineno"> 136 </span><span class="error">    options: List&lt;T&gt;,</span>
+<span class="lineno"> 137 </span><span class="error">    selected: T,</span>
+<span class="lineno"> 138 </span><span class="error">    label: @Composable (T) -&gt; String,</span>
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/ConfirmDialog.kt:11:18</span><span class="message">The function ConfirmDialog(title: String, message: String, confirmLabel: String, dismissLabel: String, onConfirm: () -&gt; Unit, onDismiss: () -&gt; Unit, destructive: Boolean) has too many parameters. The current threshold is set to 6.</span>
+        <pre><code><span class="lineno">   8 </span>
+<span class="lineno">   9 </span>/** Two-button confirmation; destructive actions (delete) always go through this. */
+<span class="lineno">  10 </span>@Composable
+<span class="lineno">  11 </span>fun ConfirmDialog<span class="error">(</span>
+<span class="lineno">  12 </span><span class="error">    title: String,</span>
+<span class="lineno">  13 </span><span class="error">    message: String,</span>
+<span class="lineno">  14 </span><span class="error">    confirmLabel: String,</span>
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/ScanItems.kt:50:20</span><span class="message">The function StandardScanRow(scan: ImageOCR, onClick: () -&gt; Unit, modifier: Modifier, selected: Boolean, onLongClick: (() -&gt; Unit)?, onDelete: (() -&gt; Unit)?) has too many parameters. The current threshold is set to 6.</span>
+        <pre><code><span class="lineno">  47 </span>/** Standard-mode scan row: thumbnail, two lines of text, confidence + time. */
+<span class="lineno">  48 </span>@OptIn(ExperimentalFoundationApi::class)
+<span class="lineno">  49 </span>@Composable
+<span class="lineno">  50 </span>fun StandardScanRow<span class="error">(</span>
+<span class="lineno">  51 </span><span class="error">    scan: ImageOCR,</span>
+<span class="lineno">  52 </span><span class="error">    onClick: () -&gt; Unit,</span>
+<span class="lineno">  53 </span><span class="error">    modifier: Modifier = Modifier,</span>
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/home/AccessibleHome.kt:45:19</span><span class="message">The function AccessibleHome(processing: ProcessingState?, launchers: ScanLaunchers, onCancelProcessing: () -&gt; Unit, onOpenHistory: () -&gt; Unit, onOpenSettings: () -&gt; Unit, settingsViewModel: SettingsViewModel) has too many parameters. The current threshold is set to 6.</span>
+        <pre><code><span class="lineno">  42 </span> * controls, header buttons for History and Settings, and a spoken screen description.
+<span class="lineno">  43 </span> */
+<span class="lineno">  44 </span>@Composable
+<span class="lineno">  45 </span>fun AccessibleHome<span class="error">(</span>
+<span class="lineno">  46 </span><span class="error">    processing: ProcessingState?,</span>
+<span class="lineno">  47 </span><span class="error">    launchers: ScanLaunchers,</span>
+<span class="lineno">  48 </span><span class="error">    onCancelProcessing: () -&gt; Unit,</span>
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/home/HomeScreenRoute.kt:17:20</span><span class="message">The function HomeScreenRoute(onOpenDetail: (scanId: Int, autoPlay: Boolean) -&gt; Unit, onOpenHistory: () -&gt; Unit, onOpenSettings: () -&gt; Unit, launchCameraRequest: Boolean, onCameraRequestHandled: () -&gt; Unit, viewModel: HomeViewModel) has too many parameters. The current threshold is set to 6.</span>
+        <pre><code><span class="lineno">  14 </span>import com.jskaleel.vizhi_tamil.ui.theme.LocalVizhiUi
+<span class="lineno">  15 </span>
+<span class="lineno">  16 </span>@Composable
+<span class="lineno">  17 </span>fun HomeScreenRoute<span class="error">(</span>
+<span class="lineno">  18 </span><span class="error">    onOpenDetail: (scanId: Int, autoPlay: Boolean) -&gt; Unit,</span>
+<span class="lineno">  19 </span><span class="error">    onOpenHistory: () -&gt; Unit,</span>
+<span class="lineno">  20 </span><span class="error">    onOpenSettings: () -&gt; Unit,</span>
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/home/StandardHome.kt:59:17</span><span class="message">The function StandardHome(recent: List&lt;ImageOCR&gt;?, processing: ProcessingState?, launchers: ScanLaunchers, onCancelProcessing: () -&gt; Unit, onOpenScan: (Int) -&gt; Unit, onOpenHistory: () -&gt; Unit) has too many parameters. The current threshold is set to 6.</span>
+        <pre><code><span class="lineno">  56 </span>/** Material 3 home: hero camera card, photo/PDF tiles and recent scans. */
+<span class="lineno">  57 </span>@OptIn(ExperimentalMaterial3Api::class)
+<span class="lineno">  58 </span>@Composable
+<span class="lineno">  59 </span>fun StandardHome<span class="error">(</span>
+<span class="lineno">  60 </span><span class="error">    recent: List&lt;ImageOCR&gt;?,</span>
+<span class="lineno">  61 </span><span class="error">    processing: ProcessingState?,</span>
+<span class="lineno">  62 </span><span class="error">    launchers: ScanLaunchers,</span>
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/onboarding/VoiceSetupContent.kt:136:22</span><span class="message">The function SetupStep(title: String, done: Boolean, busy: Boolean, status: String, actionLabel: String?, onAction: () -&gt; Unit, actionEnabled: Boolean) has too many parameters. The current threshold is set to 6.</span>
+        <pre><code><span class="lineno"> 133 </span>}
+<span class="lineno"> 134 </span>
+<span class="lineno"> 135 </span>@Composable
+<span class="lineno"> 136 </span>private fun SetupStep<span class="error">(</span>
+<span class="lineno"> 137 </span><span class="error">    title: String,</span>
+<span class="lineno"> 138 </span><span class="error">    done: Boolean,</span>
+<span class="lineno"> 139 </span><span class="error">    busy: Boolean,</span>
+</code></pre>
+      </li>
+    </ul>
+  </details>
+  <details id="TooManyFunctions" open="open">
+    <summary class="rule-container"><span class="rule">TooManyFunctions: 4 </span><span class="description">Too many functions inside a/an file/class/object/interface always indicate a violation of the single responsibility principle. Maybe the file/class/object/interface wants to manage too many things at once. Extract functionality which clearly belongs together.</span></summary>
+<a href="https://detekt.dev/docs/rules/complexity#toomanyfunctions">Documentation</a>
+    <ul>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/tts/SpeechController.kt:39:7</span><span class="message">Class 'SpeechController' with '14' functions detected. Defined threshold inside classes is set to '11'</span>
+        <pre><code><span class="lineno">  36 </span> * setLanguage can block, so they never run on the main thread.
+<span class="lineno">  37 </span> */
+<span class="lineno">  38 </span>@Singleton
+<span class="lineno">  39 </span>class <span class="error">SpeechController</span> @Inject constructor(
+<span class="lineno">  40 </span>    @ApplicationContext private val context: Context,
+<span class="lineno">  41 </span>) {
+<span class="lineno">  42 </span>    enum class EngineStatus { NOT_STARTED, INITIALIZING, READY, UNAVAILABLE }
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreens.kt:1:1</span><span class="message">File '/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreens.kt' with '11' functions detected. Defined threshold inside files is set to '11'</span>
+        <pre><code><span class="lineno">   1 </span><span class="error">package com.jskaleel.vizhi_tamil.ui.screens.imageDetail</span>
+<span class="lineno">   2 </span>
+<span class="lineno">   3 </span>import androidx.compose.foundation.layout.Arrangement
+<span class="lineno">   4 </span>import androidx.compose.foundation.layout.Box
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailViewModel.kt:33:7</span><span class="message">Class 'ImageOCRDetailViewModel' with '17' functions detected. Defined threshold inside classes is set to '11'</span>
+        <pre><code><span class="lineno">  30 </span>import javax.inject.Inject
+<span class="lineno">  31 </span>
+<span class="lineno">  32 </span>@HiltViewModel
+<span class="lineno">  33 </span>class <span class="error">ImageOCRDetailViewModel</span> @Inject constructor(
+<span class="lineno">  34 </span>    private val savedStateHandle: SavedStateHandle,
+<span class="lineno">  35 </span>    private val ocrUseCase: OCRUseCase,
+<span class="lineno">  36 </span>    private val settingsRepository: SettingsRepository,
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/settings/SettingsScreen.kt:1:1</span><span class="message">File '/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/settings/SettingsScreen.kt' with '11' functions detected. Defined threshold inside files is set to '11'</span>
+        <pre><code><span class="lineno">   1 </span><span class="error">package com.jskaleel.vizhi_tamil.ui.screens.settings</span>
+<span class="lineno">   2 </span>
+<span class="lineno">   3 </span>import androidx.compose.foundation.background
+<span class="lineno">   4 </span>import androidx.compose.foundation.layout.Arrangement
+</code></pre>
+      </li>
+    </ul>
+  </details>
+  <h3>formatting: 10</h3>
+  <details id="ArgumentListWrapping" open="open">
+    <summary class="rule-container"><span class="rule">ArgumentListWrapping: 8 </span><span class="description">Reports incorrect argument list wrapping</span></summary>
+<a href="https://detekt.dev/docs/rules/formatting#argumentlistwrapping">Documentation</a>
+    <ul>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt:122:22</span><span class="message">Argument should be on a separate line (unless all arguments can fit a single line)</span>
+        <pre><code><span class="lineno"> 119 </span>        } ?: 0f
+<span class="lineno"> 120 </span>        if (rotation == 0f) return decoded
+<span class="lineno"> 121 </span>        val rotated = Bitmap.createBitmap(
+<span class="lineno"> 122 </span>            decoded, <span class="error">0</span>, 0, decoded.width, decoded.height,
+<span class="lineno"> 123 </span>            Matrix().apply { postRotate(rotation) }, true,
+<span class="lineno"> 124 </span>        )
+<span class="lineno"> 125 </span>        if (rotated != decoded) decoded.recycle()
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt:122:25</span><span class="message">Argument should be on a separate line (unless all arguments can fit a single line)</span>
+        <pre><code><span class="lineno"> 119 </span>        } ?: 0f
+<span class="lineno"> 120 </span>        if (rotation == 0f) return decoded
+<span class="lineno"> 121 </span>        val rotated = Bitmap.createBitmap(
+<span class="lineno"> 122 </span>            decoded, 0, <span class="error">0</span>, decoded.width, decoded.height,
+<span class="lineno"> 123 </span>            Matrix().apply { postRotate(rotation) }, true,
+<span class="lineno"> 124 </span>        )
+<span class="lineno"> 125 </span>        if (rotated != decoded) decoded.recycle()
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt:122:28</span><span class="message">Argument should be on a separate line (unless all arguments can fit a single line)</span>
+        <pre><code><span class="lineno"> 119 </span>        } ?: 0f
+<span class="lineno"> 120 </span>        if (rotation == 0f) return decoded
+<span class="lineno"> 121 </span>        val rotated = Bitmap.createBitmap(
+<span class="lineno"> 122 </span>            decoded, 0, 0, <span class="error">d</span>ecoded.width, decoded.height,
+<span class="lineno"> 123 </span>            Matrix().apply { postRotate(rotation) }, true,
+<span class="lineno"> 124 </span>        )
+<span class="lineno"> 125 </span>        if (rotated != decoded) decoded.recycle()
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt:122:43</span><span class="message">Argument should be on a separate line (unless all arguments can fit a single line)</span>
+        <pre><code><span class="lineno"> 119 </span>        } ?: 0f
+<span class="lineno"> 120 </span>        if (rotation == 0f) return decoded
+<span class="lineno"> 121 </span>        val rotated = Bitmap.createBitmap(
+<span class="lineno"> 122 </span>            decoded, 0, 0, decoded.width, <span class="error">d</span>ecoded.height,
+<span class="lineno"> 123 </span>            Matrix().apply { postRotate(rotation) }, true,
+<span class="lineno"> 124 </span>        )
+<span class="lineno"> 125 </span>        if (rotated != decoded) decoded.recycle()
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt:123:54</span><span class="message">Argument should be on a separate line (unless all arguments can fit a single line)</span>
+        <pre><code><span class="lineno"> 120 </span>        if (rotation == 0f) return decoded
+<span class="lineno"> 121 </span>        val rotated = Bitmap.createBitmap(
+<span class="lineno"> 122 </span>            decoded, 0, 0, decoded.width, decoded.height,
+<span class="lineno"> 123 </span>            Matrix().apply { postRotate(rotation) }, <span class="error">t</span>rue,
+<span class="lineno"> 124 </span>        )
+<span class="lineno"> 125 </span>        if (rotated != decoded) decoded.recycle()
+<span class="lineno"> 126 </span>        return rotated
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreenRoute.kt:73:71</span><span class="message">Argument should be on a separate line (unless all arguments can fit a single line)</span>
+        <pre><code><span class="lineno">  70 </span>                DetailEvent.Deleted -&gt; onBack()
+<span class="lineno">  71 </span>                is DetailEvent.ShareFile -&gt; context.shareFile(event.uri, event.mimeType)
+<span class="lineno">  72 </span>                DetailEvent.ExportFailed -&gt; context.notifyUser(
+<span class="lineno">  73 </span>                    context.getString(R.string.detail_export_failed), <span class="error">s</span>peech, narrate, locale,
+<span class="lineno">  74 </span>                )
+<span class="lineno">  75 </span>            }
+<span class="lineno">  76 </span>        }
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreenRoute.kt:73:79</span><span class="message">Argument should be on a separate line (unless all arguments can fit a single line)</span>
+        <pre><code><span class="lineno">  70 </span>                DetailEvent.Deleted -&gt; onBack()
+<span class="lineno">  71 </span>                is DetailEvent.ShareFile -&gt; context.shareFile(event.uri, event.mimeType)
+<span class="lineno">  72 </span>                DetailEvent.ExportFailed -&gt; context.notifyUser(
+<span class="lineno">  73 </span>                    context.getString(R.string.detail_export_failed), speech, <span class="error">n</span>arrate, locale,
+<span class="lineno">  74 </span>                )
+<span class="lineno">  75 </span>            }
+<span class="lineno">  76 </span>        }
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreenRoute.kt:73:88</span><span class="message">Argument should be on a separate line (unless all arguments can fit a single line)</span>
+        <pre><code><span class="lineno">  70 </span>                DetailEvent.Deleted -&gt; onBack()
+<span class="lineno">  71 </span>                is DetailEvent.ShareFile -&gt; context.shareFile(event.uri, event.mimeType)
+<span class="lineno">  72 </span>                DetailEvent.ExportFailed -&gt; context.notifyUser(
+<span class="lineno">  73 </span>                    context.getString(R.string.detail_export_failed), speech, narrate, <span class="error">l</span>ocale,
+<span class="lineno">  74 </span>                )
+<span class="lineno">  75 </span>            }
+<span class="lineno">  76 </span>        }
+</code></pre>
+      </li>
+    </ul>
+  </details>
+  <details id="Wrapping" open="open">
+    <summary class="rule-container"><span class="rule">Wrapping: 2 </span><span class="description">Reports missing newlines (e.g. between parentheses of a multi-line function call</span></summary>
+<a href="https://detekt.dev/docs/rules/formatting#wrapping">Documentation</a>
+    <ul>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/ScanItems.kt:69:96</span><span class="message">Missing newline after &quot;;&quot;</span>
+        <pre><code><span class="lineno">  66 </span>            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+<span class="lineno">  67 </span>            .semantics {
+<span class="lineno">  68 </span>                if (onDelete != null) {
+<span class="lineno">  69 </span>                    customActions = listOf(CustomAccessibilityAction(deleteLabel) { onDelete();<span class="error"> </span>true })
+<span class="lineno">  70 </span>                }
+<span class="lineno">  71 </span>            }
+<span class="lineno">  72 </span>            .heightIn(min = 72.dp)
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/ScanItems.kt:135:96</span><span class="message">Missing newline after &quot;;&quot;</span>
+        <pre><code><span class="lineno"> 132 </span>            modifier = Modifier
+<span class="lineno"> 133 </span>                .combinedClickable(onClick = onClick, onLongClick = onDelete)
+<span class="lineno"> 134 </span>                .semantics {
+<span class="lineno"> 135 </span>                    customActions = listOf(CustomAccessibilityAction(deleteLabel) { onDelete();<span class="error"> </span>true })
+<span class="lineno"> 136 </span>                }
+<span class="lineno"> 137 </span>                .heightIn(min = 88.dp)
+<span class="lineno"> 138 </span>                .padding(horizontal = 20.dp, vertical = 16.dp),
+</code></pre>
+      </li>
+    </ul>
+  </details>
+  <h3>naming: 4</h3>
+  <details id="MatchingDeclarationName" open="open">
+    <summary class="rule-container"><span class="rule">MatchingDeclarationName: 4 </span><span class="description">If a source file contains only a single non-private top-level class or object, the file name should reflect the case-sensitive name plus the .kt extension.</span></summary>
+<a href="https://detekt.dev/docs/rules/naming#matchingdeclarationname">Documentation</a>
+    <ul>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/ProcessingContent.kt:28:12</span><span class="message">The file name 'ProcessingContent' does not match the name of the single top-level declaration 'ProcessingState'.</span>
+        <pre><code><span class="lineno">  25 </span>import com.jskaleel.vizhi_tamil.R
+<span class="lineno">  26 </span>
+<span class="lineno">  27 </span>/** Where a scan is in the pipeline; drives the processing screen's step list. */
+<span class="lineno">  28 </span>data class <span class="error">ProcessingState</span>(
+<span class="lineno">  29 </span>    val stage: Stage = Stage.PREPARING,
+<span class="lineno">  30 </span>    val page: Int = 0,
+<span class="lineno">  31 </span>    val totalPages: Int = 0,
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/components/ReaderText.kt:27:7</span><span class="message">The file name 'ReaderText' does not match the name of the single top-level declaration 'ReaderScrollAnchor'.</span>
+        <pre><code><span class="lineno">  24 </span> * Holds the scroll container's *content* coordinates so [ReaderText] can scroll the
+<span class="lineno">  25 </span> * word being read into view. Attach [contentModifier] after `verticalScroll(...)`.
+<span class="lineno">  26 </span> */
+<span class="lineno">  27 </span>class <span class="error">ReaderScrollAnchor</span>(val scrollState: ScrollState) {
+<span class="lineno">  28 </span>    internal var content: LayoutCoordinates? = null
+<span class="lineno">  29 </span>    val contentModifier: Modifier = Modifier.onGloballyPositioned { content = it }
+<span class="lineno">  30 </span>}
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/screens/imageDetail/ImageOCRDetailScreenRoute.kt:31:12</span><span class="message">The file name 'ImageOCRDetailScreenRoute' does not match the name of the single top-level declaration 'DetailActions'.</span>
+        <pre><code><span class="lineno">  28 </span>import com.jskaleel.vizhi_tamil.ui.theme.LocalVizhiUi
+<span class="lineno">  29 </span>
+<span class="lineno">  30 </span>/** Event handlers for both detail layouts. */
+<span class="lineno">  31 </span>data class <span class="error">DetailActions</span>(
+<span class="lineno">  32 </span>    val onBack: () -&gt; Unit,
+<span class="lineno">  33 </span>    val onNewScan: () -&gt; Unit,
+<span class="lineno">  34 </span>    val onPlayPause: () -&gt; Unit,
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/ui/theme/Theme.kt:20:12</span><span class="message">The file name 'Theme' does not match the name of the single top-level declaration 'VizhiUi'.</span>
+        <pre><code><span class="lineno">  17 </span> * for. Screens read this to pick their Standard or Accessible layout.
+<span class="lineno">  18 </span> */
+<span class="lineno">  19 </span>@Immutable
+<span class="lineno">  20 </span>data class <span class="error">VizhiUi</span>(
+<span class="lineno">  21 </span>    val mode: UiMode = UiMode.STANDARD,
+<span class="lineno">  22 </span>    val isDark: Boolean = false,
+<span class="lineno">  23 </span>    val highContrast: Boolean = false,
+</code></pre>
+      </li>
+    </ul>
+  </details>
+  <h3>style: 2</h3>
+  <details id="ReturnCount" open="open">
+    <summary class="rule-container"><span class="rule">ReturnCount: 2 </span><span class="description">Restrict the number of return statements in methods.</span></summary>
+<a href="https://detekt.dev/docs/rules/style#returncount">Documentation</a>
+    <ul>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/input/ImageImporter.kt:94:17</span><span class="message">Function decodeImage has 4 return statements which exceeds the limit of 2.</span>
+        <pre><code><span class="lineno">  91 </span>        }
+<span class="lineno">  92 </span>    }
+<span class="lineno">  93 </span>
+<span class="lineno">  94 </span>    private fun <span class="error">decodeImage</span>(uri: Uri): Bitmap? {
+<span class="lineno">  95 </span>        val resolver = context.contentResolver
+<span class="lineno">  96 </span>        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+<span class="lineno">  97 </span>        resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+</code></pre>
+      </li>
+      <li><span class="location">/home/asuran/Projects/android-projects/OCR-Tamil/app/src/main/java/com/jskaleel/vizhi_tamil/core/tts/SpeechController.kt:348:21</span><span class="message">Function parseReadId has 5 return statements which exceeds the limit of 2.</span>
+        <pre><code><span class="lineno"> 345 </span>
+<span class="lineno"> 346 </span>        private fun readId(session: Int, index: Int) = &quot;$READ_PREFIX:$session:$index&quot;
+<span class="lineno"> 347 </span>
+<span class="lineno"> 348 </span>        private fun <span class="error">parseReadId</span>(id: String?): Pair&lt;Int, Int&gt;? {
+<span class="lineno"> 349 </span>            val parts = id?.split(':') ?: return null
+<span class="lineno"> 350 </span>            if (parts.size != 3 || parts[0] != READ_PREFIX) return null
+<span class="lineno"> 351 </span>            val session = parts[1].toIntOrNull() ?: return null
+</code></pre>
+      </li>
+    </ul>
+  </details>
+</div>
 
 
-generated with <a href="https://detekt.dev/">detekt version 1.23.8</a> on 2026-07-22 21:27:42 UTC.
+generated with <a href="https://detekt.dev/">detekt version 1.23.8</a> on 2026-11-23 20:42:50 UTC.
 
 </body>
 </html>

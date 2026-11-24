@@ -9,6 +9,8 @@ import com.jskaleel.vizhi_tamil.data.source.local.room.dao.RecentScanDao
 import com.jskaleel.vizhi_tamil.data.source.local.room.entity.RecentScan
 import com.jskaleel.vizhi_tamil.data.source.local.storage.FileStorage
 import com.jskaleel.vizhi_tamil.domain.model.ImageOCR
+import com.jskaleel.vizhi_tamil.domain.model.ScanPageCodec
+import com.jskaleel.vizhi_tamil.domain.model.buildPagedText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
@@ -27,10 +29,14 @@ interface OCRRepository {
     /** Recognises text across all pages, persists one scan, and returns it with its id. */
     suspend fun recognizeAndSave(
         imagePaths: List<String>,
+        isPdf: Boolean = false,
         onProgress: PageProgress = { _, _ -> },
     ): OCRResult<ImageOCR>
     suspend fun getScan(id: Int): ImageOCR?
     suspend fun updateScanText(id: Int, text: String)
+
+    /** Saves an edited PDF scan: new combined text plus re-derived page slices. */
+    suspend fun updateScanPages(scan: ImageOCR)
     fun getRecentScans(): Flow<List<ImageOCR>>
     suspend fun deleteScans(scans: List<ImageOCR>)
 }
@@ -70,6 +76,7 @@ class OCRRepositoryImpl @Inject constructor(
 
     override suspend fun recognizeAndSave(
         imagePaths: List<String>,
+        isPdf: Boolean,
         onProgress: PageProgress,
     ): OCRResult<ImageOCR> = withContext(Dispatchers.IO) {
         if (imagePaths.isEmpty()) {
@@ -88,13 +95,27 @@ class OCRRepositoryImpl @Inject constructor(
         }
 
         val timeStamp = System.currentTimeMillis()
-        val savedImagePath = copyImageToStorage(File(imagePaths.first()))
+        // PDFs keep every page image (the reader shows them page by page); other scans
+        // keep the first image only, as before.
+        val savedImages = if (isPdf) {
+            imagePaths.map { copyImageToStorage(File(it)) }
+        } else {
+            listOf(copyImageToStorage(File(imagePaths.first())))
+        }
+        val pages = if (isPdf) {
+            buildPagedText(savedImages, recognition.pageTexts).second
+        } else {
+            emptyList()
+        }
         val id = recentScanDao.insert(
             RecentScan(
-                filePath = savedImagePath,
+                filePath = savedImages.first(),
                 timeStamp = timeStamp,
                 text = recognition.text,
                 accuracy = recognition.accuracy,
+                isPdf = isPdf,
+                pageImages = ScanPageCodec.encodeImages(pages),
+                pageRanges = ScanPageCodec.encodeRanges(pages),
             ),
         ).toInt()
 
@@ -104,7 +125,8 @@ class OCRRepositoryImpl @Inject constructor(
                 text = recognition.text,
                 accuracy = recognition.accuracy,
                 timeStamp = timeStamp.toRelativeTimeStamp(),
-                imagePath = savedImagePath,
+                imagePath = savedImages.first(),
+                pages = pages,
             ),
         )
     }
@@ -113,25 +135,25 @@ class OCRRepositoryImpl @Inject constructor(
         imagePaths: List<String>,
         onProgress: PageProgress,
     ): Recognition {
-        val builder = StringBuilder()
         var confidenceSum = 0
         var pageCount = 0
-        imagePaths.forEachIndexed { index, path ->
+        val pageTexts = imagePaths.mapIndexed { index, path ->
             // Cancelling (e.g. the user taps Cancel) stops between pages.
             coroutineContext.ensureActive()
             onProgress(index + 1, imagePaths.size)
             tessBaseAPI.setImage(File(path))
             val pageText = runCatching { tessBaseAPI.getUTF8Text() }.getOrDefault("").trim()
             if (pageText.isNotEmpty()) {
-                if (builder.isNotEmpty()) builder.append("\n\n")
-                builder.append(pageText)
                 confidenceSum += tessBaseAPI.meanConfidence()
                 pageCount++
             }
             tessBaseAPI.clear()
+            pageText
         }
         val accuracy = if (pageCount > 0) confidenceSum / pageCount else 0
-        return Recognition(text = builder.toString(), accuracy = accuracy)
+        // Same joining as buildPagedText, so page slices index straight into this text.
+        val text = buildPagedText(imagePaths, pageTexts).first
+        return Recognition(text = text, accuracy = accuracy, pageTexts = pageTexts)
     }
 
     override suspend fun getScan(id: Int): ImageOCR? = withContext(Dispatchers.IO) {
@@ -142,6 +164,10 @@ class OCRRepositoryImpl @Inject constructor(
         recentScanDao.updateText(id, text)
     }
 
+    override suspend fun updateScanPages(scan: ImageOCR) = withContext(Dispatchers.IO) {
+        recentScanDao.updateTextAndPages(scan.id, scan.text, ScanPageCodec.encodeRanges(scan.pages))
+    }
+
     override fun getRecentScans(): Flow<List<ImageOCR>> {
         return recentScanDao.getAllScan().map { scans ->
             scans.map { it.toImageOCR() }
@@ -150,7 +176,8 @@ class OCRRepositoryImpl @Inject constructor(
 
     override suspend fun deleteScans(scans: List<ImageOCR>) = withContext(Dispatchers.IO) {
         scans.forEach { scan ->
-            runCatching { File(scan.imagePath).takeIf { it.exists() }?.delete() }
+            val images = (scan.pages.map { it.imagePath } + scan.imagePath).distinct()
+            images.forEach { path -> runCatching { File(path).takeIf { it.exists() }?.delete() } }
         }
         recentScanDao.deleteByIds(scans.map { it.id })
     }
@@ -161,6 +188,7 @@ class OCRRepositoryImpl @Inject constructor(
         accuracy = accuracy,
         timeStamp = timeStamp.toRelativeTimeStamp(),
         imagePath = filePath,
+        pages = if (isPdf) ScanPageCodec.decode(pageImages, pageRanges, text.length) else emptyList(),
     )
 
     private fun copyImageToStorage(tmpImagePath: File): String {
@@ -172,5 +200,5 @@ class OCRRepositoryImpl @Inject constructor(
         return newFile.path
     }
 
-    private data class Recognition(val text: String, val accuracy: Int)
+    private data class Recognition(val text: String, val accuracy: Int, val pageTexts: List<String>)
 }

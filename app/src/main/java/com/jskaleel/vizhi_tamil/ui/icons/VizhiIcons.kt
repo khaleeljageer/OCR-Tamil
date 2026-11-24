@@ -70,11 +70,22 @@ object VizhiIcons {
     }
     val Back by lazy { stroke("Back", "M20 12H5M11 5l-7 7 7 7") }
     val Close by lazy { stroke("Close", "M6 6l12 12M18 6L6 18") }
+    val ChevronUp by lazy { stroke("ChevronUp", "M5 15l7-7 7 7") }
+    val ChevronDown by lazy { stroke("ChevronDown", "M5 9l7 7 7-7") }
+    val ChevronLeft by lazy { stroke("ChevronLeft", "M15 5l-7 7 7 7") }
     val ChevronRight by lazy { stroke("ChevronRight", "M9 5l7 7-7 7") }
     val Speaker by lazy {
         stroke("Speaker", "M11 5L6 9H3v6h3l5 4V5z", "M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13")
     }
-    val Replay by lazy { stroke("Replay", "M4 4v5h5", "M4.6 15a8 8 0 1 0 8-11.9L4 9") }
+
+    /** "Aa" glyph: large A plus small A, for text-size controls. */
+    val TextSize by lazy {
+        stroke("TextSize", "M3 19L8.5 5l5.5 14", "M5 14h7", "M15 19l3-7.5 3 7.5", "M16.1 16.5h3.8")
+    }
+    val Replay by lazy {
+        // Counter-clockwise circle that curves smoothly into the arrowhead at top-left.
+        stroke("Replay", "M3.5 3.5v5h5", "M3.5 12a8.5 8.5 0 1 0 8.5-8.5a9.2 9.2 0 0 0-6.4 2.6L3.5 8.5")
+    }
     val Share by lazy {
         stroke(
             "Share",

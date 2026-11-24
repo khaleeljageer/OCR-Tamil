@@ -30,8 +30,11 @@ data class VizhiUi(
 
 val LocalVizhiUi = staticCompositionLocalOf { VizhiUi() }
 
-/** Accessible mode starts ~30% larger than Material's type scale before the user's size step. */
-const val ACCESSIBLE_BASE_TEXT_SCALE = 1.3f
+/**
+ * Accessible mode uses Material's normal type scale by default: screens are also narrated
+ * aloud, so text is not enlarged up front. Users enlarge it via the text-size setting.
+ */
+const val ACCESSIBLE_BASE_TEXT_SCALE = 1f
 
 private val VizhiShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),

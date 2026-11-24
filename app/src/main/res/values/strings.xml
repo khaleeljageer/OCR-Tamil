@@ -38,7 +38,7 @@
     <!-- Onboarding -->
     <string name="onboarding_step">Step %1$d of %2$d</string>
     <string name="onboarding_title">Welcome to Vizhi</string>
-    <string name="onboarding_body">A letter, an electricity bill, a prescription — point your camera at any printed Tamil or English text and Vizhi reads it aloud to you. Everything works on your phone, without internet.</string>
+    <string name="onboarding_body">Books, printed pages, screenshots with text — show Vizhi any Tamil or English text and it reads it aloud to you. Everything works on your phone, without internet.</string>
     <string name="onboarding_choose_language">Choose your language</string>
     <string name="onboarding_hear">Hear how it works</string>
     <string name="walkthrough_intro">First choose how Vizhi should look. Then we get the voices ready. After that, tap the big camera button, point at printed text, and Vizhi reads it to you. Past scans are kept in History.</string>
@@ -75,7 +75,7 @@
     <!-- Home -->
     <string name="home_greeting">What would you like to read?</string>
     <string name="source_camera">Read with camera</string>
-    <string name="source_camera_desc">Point at a page, bill or label</string>
+    <string name="source_camera_desc">Point at a book or printed page</string>
     <string name="source_gallery">Photos</string>
     <string name="source_gallery_desc_short">From your gallery</string>
     <string name="source_gallery_long">Choose from photos</string>
@@ -122,6 +122,18 @@
     <string name="detail_image_description">Scanned page</string>
     <string name="detail_more_actions">More actions</string>
     <string name="player_progress">%1$d%% read</string>
+    <string name="page_indicator">Page %1$d of %2$d</string>
+    <string name="page_previous">Previous page</string>
+    <string name="page_next">Next page</string>
+    <string name="page_no_text">No text was found on this page.</string>
+    <string name="page_image_description">Image of page %1$d</string>
+    <string name="reader_text_size">Text size</string>
+    <string name="reader_text_size_change">Change text size</string>
+    <string name="reader_text_size_value">%1$d%%</string>
+    <string name="reader_text_size_reset">Reset</string>
+    <string name="reader_text_size_hint">Tip: pinch the text with two fingers to zoom.</string>
+    <string name="player_expand">Show reading controls</string>
+    <string name="player_collapse">Hide reading controls</string>
     <string name="player_speed">Speed: %1$s</string>
     <string name="player_state_reading">Reading</string>
     <string name="player_state_stopped">Not reading</string>
@@ -149,13 +161,14 @@
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_reading_speed">Reading speed</string>
-    <string name="speed_slow">Slow</string>
-    <string name="speed_normal">Normal</string>
-    <string name="speed_fast">Fast</string>
+    <string name="speed_slow">0.5x</string>
+    <string name="speed_normal">1x</string>
+    <string name="speed_fast">2x</string>
     <string name="settings_text_size">Text size</string>
     <string name="text_size_small">Small</string>
     <string name="text_size_default">Default</string>
     <string name="text_size_large">Large</string>
+    <string name="text_size_larger">Larger</string>
     <string name="text_size_largest">Largest</string>
     <string name="text_size_state">Text size: %1$s, %2$d of %3$d</string>
     <string name="text_size_preview">This is how Vizhi will show text to you.</string>
@@ -217,6 +230,8 @@
     <string name="about_credits">Text recognition by Tesseract OCR. Speech by the Android text-to-speech engine.</string>
 
     <!-- Screen narration (accessible mode) -->
+    <string name="narration_hear_again">Hear again</string>
+    <string name="narration_show_more">Show full description</string>
     <string name="narration_onboarding_welcome">Welcome to Vizhi. Choose Tamil or English, then tap Continue at the bottom.</string>
     <string name="narration_onboarding_mode">Choose a view. Easy-read view has large text and reads everything aloud. Standard view is a regular layout.</string>
     <string name="narration_onboarding_setup">Voice setup. Each step has a button. Finish them, then tap Start using Vizhi at the bottom.</string>

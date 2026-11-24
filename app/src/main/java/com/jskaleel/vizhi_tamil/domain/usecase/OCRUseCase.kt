@@ -10,10 +10,12 @@ import javax.inject.Inject
 interface OCRUseCase {
     suspend fun recognizeAndSave(
         imagePaths: List<String>,
+        isPdf: Boolean = false,
         onProgress: PageProgress = { _, _ -> },
     ): OCRResult<ImageOCR>
     suspend fun getScan(id: Int): ImageOCR?
     suspend fun updateScanText(id: Int, text: String)
+    suspend fun updateScanPages(scan: ImageOCR)
     fun getRecentScans(): Flow<List<ImageOCR>>
     suspend fun deleteScans(scans: List<ImageOCR>)
 }
@@ -23,13 +25,16 @@ class OCRUseCaseImpl @Inject constructor(
 ) : OCRUseCase {
     override suspend fun recognizeAndSave(
         imagePaths: List<String>,
+        isPdf: Boolean,
         onProgress: PageProgress,
-    ): OCRResult<ImageOCR> = ocrRepository.recognizeAndSave(imagePaths, onProgress)
+    ): OCRResult<ImageOCR> = ocrRepository.recognizeAndSave(imagePaths, isPdf, onProgress)
 
     override suspend fun getScan(id: Int): ImageOCR? = ocrRepository.getScan(id)
 
     override suspend fun updateScanText(id: Int, text: String) =
         ocrRepository.updateScanText(id, text)
+
+    override suspend fun updateScanPages(scan: ImageOCR) = ocrRepository.updateScanPages(scan)
 
     override fun getRecentScans(): Flow<List<ImageOCR>> = ocrRepository.getRecentScans()
 

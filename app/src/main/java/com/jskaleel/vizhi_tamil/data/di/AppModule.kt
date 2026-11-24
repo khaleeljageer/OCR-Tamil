@@ -29,7 +29,10 @@ class AppModule {
             context,
             VizhiTamilDatabase::class.java,
             APP_DATABASE_NAME,
-        ).fallbackToDestructiveMigration(false).build()
+        )
+            .addMigrations(VizhiTamilDatabase.MIGRATION_2_3)
+            .fallbackToDestructiveMigration(false)
+            .build()
     }
 
     @Provides

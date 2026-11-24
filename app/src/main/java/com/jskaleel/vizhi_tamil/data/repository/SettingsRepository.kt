@@ -4,8 +4,10 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.jskaleel.vizhi_tamil.domain.model.AppSettings
+import com.jskaleel.vizhi_tamil.domain.model.ReaderTextScale
 import com.jskaleel.vizhi_tamil.domain.model.ReadingSpeed
 import com.jskaleel.vizhi_tamil.domain.model.TextSize
 import com.jskaleel.vizhi_tamil.domain.model.ThemeMode
@@ -23,8 +25,11 @@ interface SettingsRepository {
     suspend fun setReadingSpeed(speed: ReadingSpeed)
     suspend fun setScreenNarration(enabled: Boolean)
     suspend fun setHighContrast(enabled: Boolean)
+    suspend fun setReaderTextScale(scale: Float)
 }
 
+// One setter per user preference; splitting the class would only scatter them.
+@Suppress("TooManyFunctions")
 class SettingsRepositoryImpl @Inject constructor(
     private val dataStore: DataStore<Preferences>,
 ) : SettingsRepository {
@@ -38,6 +43,7 @@ class SettingsRepositoryImpl @Inject constructor(
             readingSpeed = prefs.readEnum(KEY_SPEED, ReadingSpeed.NORMAL),
             screenNarration = prefs[KEY_NARRATION] ?: true,
             highContrast = prefs[KEY_HIGH_CONTRAST] ?: false,
+            readerTextScale = ReaderTextScale.clamp(prefs[KEY_READER_SCALE] ?: ReaderTextScale.DEFAULT),
         )
     }
 
@@ -55,6 +61,10 @@ class SettingsRepositoryImpl @Inject constructor(
     override suspend fun setScreenNarration(enabled: Boolean) = putBoolean(KEY_NARRATION, enabled)
 
     override suspend fun setHighContrast(enabled: Boolean) = putBoolean(KEY_HIGH_CONTRAST, enabled)
+
+    override suspend fun setReaderTextScale(scale: Float) {
+        dataStore.edit { it[KEY_READER_SCALE] = ReaderTextScale.clamp(scale) }
+    }
 
     private suspend fun <T : Enum<T>> putEnum(key: Preferences.Key<String>, value: T) {
         dataStore.edit { it[key] = value.name }
@@ -79,5 +89,6 @@ class SettingsRepositoryImpl @Inject constructor(
         private val KEY_SPEED = stringPreferencesKey("reading_speed")
         private val KEY_NARRATION = booleanPreferencesKey("screen_narration")
         private val KEY_HIGH_CONTRAST = booleanPreferencesKey("high_contrast")
+        private val KEY_READER_SCALE = floatPreferencesKey("reader_text_scale")
     }
 }

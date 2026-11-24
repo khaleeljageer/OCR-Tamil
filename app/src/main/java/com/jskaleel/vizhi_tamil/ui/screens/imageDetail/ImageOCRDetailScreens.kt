@@ -1,6 +1,7 @@
 package com.jskaleel.vizhi_tamil.ui.screens.imageDetail
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -60,11 +61,14 @@ import com.jskaleel.vizhi_tamil.ui.components.AccessibleHeader
 import com.jskaleel.vizhi_tamil.ui.components.ConfidenceBadge
 import com.jskaleel.vizhi_tamil.ui.components.ReaderScrollAnchor
 import com.jskaleel.vizhi_tamil.ui.components.ReaderText
+import com.jskaleel.vizhi_tamil.ui.components.ReaderTextSizeAction
+import com.jskaleel.vizhi_tamil.ui.components.ReaderZoom
 import com.jskaleel.vizhi_tamil.ui.components.RoundIconButton
 import com.jskaleel.vizhi_tamil.ui.components.ScreenNarration
 import com.jskaleel.vizhi_tamil.ui.components.SecondaryButton
 import com.jskaleel.vizhi_tamil.ui.components.SegmentedChoice
 import com.jskaleel.vizhi_tamil.ui.components.highContrastBorder
+import com.jskaleel.vizhi_tamil.ui.components.pinchToZoomText
 import com.jskaleel.vizhi_tamil.ui.icons.VizhiIcons
 import com.jskaleel.vizhi_tamil.ui.screens.settings.label
 import java.io.File
@@ -77,6 +81,7 @@ fun StandardDetail(
     content: ImageOCRDetailUiState.Content,
     playback: SpeechController.Playback,
     speed: ReadingSpeed,
+    zoom: ReaderZoom,
     actions: DetailActions,
 ) {
     val scan = content.scan
@@ -113,71 +118,79 @@ fun StandardDetail(
                 },
             )
         },
-        bottomBar = {
-            if (!content.isEditing) {
-                PlayerSheet(playback = playback, speed = speed, actions = actions)
-            }
-        },
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(scrollState)
-                .then(anchor.contentModifier)
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-        ) {
-            ScanImage(imagePath = scan.imagePath)
-            Spacer(Modifier.height(12.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                ConfidenceBadge(accuracy = scan.accuracy)
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = scan.timeStamp,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Spacer(Modifier.height(12.dp))
-            if (content.isEditing) {
-                OutlinedTextField(
-                    value = editText,
-                    onValueChange = { editText = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    textStyle = MaterialTheme.typography.bodyLarge,
-                    label = { Text(stringResource(R.string.detail_edit_label)) },
-                )
-            } else {
-                Surface(
-                    shape = MaterialTheme.shapes.large,
-                    color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                    border = androidx.compose.foundation.BorderStroke(
-                        1.dp,
-                        MaterialTheme.colorScheme.outlineVariant,
-                    ),
-                    modifier = Modifier.fillMaxWidth(),
+        Box(Modifier.padding(padding)) {
+            FloatingPlayerHost(
+                playback = playback,
+                speed = speed,
+                actions = actions,
+                showPlayer = !content.isEditing,
+            ) { bottomInset ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(scrollState)
+                        .then(anchor.contentModifier)
+                        .pinchToZoomText(zoom)
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
                 ) {
-                    SelectionContainer {
-                        ReaderText(
-                            text = scan.text,
-                            highlight = playback.highlight,
-                            anchor = anchor,
-                            style = MaterialTheme.typography.bodyLarge.copy(
-                                fontSize = MaterialTheme.typography.titleLarge.fontSize,
-                                lineHeight = MaterialTheme.typography.titleLarge.lineHeight * 1.2f,
-                            ),
-                            modifier = Modifier.padding(20.dp),
+                    ScanImage(imagePath = scan.imagePath)
+                    Spacer(Modifier.height(12.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        ConfidenceBadge(accuracy = scan.accuracy)
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = scan.timeStamp,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f),
                         )
+                        // Text size sits with the text it changes; hidden while editing (the edit
+                        // field is not scaled).
+                        if (!content.isEditing) ReaderTextSizeAction(zoom = zoom, large = false)
                     }
+                    Spacer(Modifier.height(12.dp))
+                    if (content.isEditing) {
+                        OutlinedTextField(
+                            value = editText,
+                            onValueChange = { editText = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            textStyle = MaterialTheme.typography.bodyLarge,
+                            label = { Text(stringResource(R.string.detail_edit_label)) },
+                        )
+                    } else {
+                        Surface(
+                            shape = MaterialTheme.shapes.large,
+                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            border = androidx.compose.foundation.BorderStroke(
+                                1.dp,
+                                MaterialTheme.colorScheme.outlineVariant,
+                            ),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            SelectionContainer {
+                                ReaderText(
+                                    text = scan.text,
+                                    highlight = playback.highlight,
+                                    anchor = anchor,
+                                    style = MaterialTheme.typography.bodyLarge.copy(
+                                        fontSize = MaterialTheme.typography.titleLarge.fontSize * zoom.value,
+                                        lineHeight = MaterialTheme.typography.titleLarge.lineHeight * 1.2f * zoom.value,
+                                    ),
+                                    modifier = Modifier.padding(20.dp),
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(16.dp + bottomInset))
                 }
             }
-            Spacer(Modifier.height(16.dp))
         }
     }
 }
 
 @Composable
-private fun OverflowMenu(actions: DetailActions) {
+internal fun OverflowMenu(actions: DetailActions) {
     var expanded by remember { mutableStateOf(false) }
     IconButton(onClick = { expanded = true }) {
         Icon(VizhiIcons.More, stringResource(R.string.action_more))
@@ -219,21 +232,25 @@ private fun ScanImage(imagePath: String) {
 
 /** Bottom "player" sheet from the Material mock-up: progress, transport, speed chips. */
 @Composable
-private fun PlayerSheet(
+internal fun PlayerSheet(
     playback: SpeechController.Playback,
     speed: ReadingSpeed,
     actions: DetailActions,
+    modifier: Modifier = Modifier,
+    header: @Composable () -> Unit = {},
 ) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         shadowElevation = 6.dp,
+        modifier = modifier,
     ) {
         Column(
             modifier = Modifier
                 .navigationBarsPadding()
                 .padding(horizontal = 20.dp, vertical = 16.dp),
         ) {
+            header()
             ProgressLine(playback = playback, speed = speed)
             Spacer(Modifier.height(10.dp))
             Row(
@@ -304,7 +321,7 @@ private fun LabeledSideButton(icon: ImageVector, label: String, onClick: () -> U
 
 /** Big play/pause control. Its label always says what tapping will do. */
 @Composable
-private fun PlayButton(isSpeaking: Boolean, onClick: () -> Unit, size: Int) {
+internal fun PlayButton(isSpeaking: Boolean, onClick: () -> Unit, size: Int) {
     val label = stringResource(if (isSpeaking) R.string.action_pause else R.string.action_play)
     val state = stringResource(if (isSpeaking) R.string.player_state_reading else R.string.player_state_stopped)
     Surface(
@@ -337,6 +354,7 @@ fun AccessibleDetail(
     content: ImageOCRDetailUiState.Content,
     playback: SpeechController.Playback,
     speed: ReadingSpeed,
+    zoom: ReaderZoom,
     actions: DetailActions,
 ) {
     val scan = content.scan
@@ -351,6 +369,7 @@ fun AccessibleDetail(
                     RoundIconButton(VizhiIcons.Back, stringResource(R.string.action_back), actions.onBack)
                 },
                 actions = {
+                    ReaderTextSizeAction(zoom = zoom, large = true)
                     RoundIconButton(VizhiIcons.Share, stringResource(R.string.action_share), actions.onShareText)
                 },
             )
@@ -359,6 +378,7 @@ fun AccessibleDetail(
                     .weight(1f)
                     .verticalScroll(scrollState)
                     .then(anchor.contentModifier)
+                    .pinchToZoomText(zoom)
                     .padding(horizontal = 20.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -374,7 +394,8 @@ fun AccessibleDetail(
                         highlight = playback.highlight,
                         anchor = anchor,
                         style = MaterialTheme.typography.titleLarge.copy(
-                            lineHeight = MaterialTheme.typography.titleLarge.lineHeight * 1.25f,
+                            fontSize = MaterialTheme.typography.titleLarge.fontSize * zoom.value,
+                            lineHeight = MaterialTheme.typography.titleLarge.lineHeight * 1.25f * zoom.value,
                         ),
                         modifier = Modifier.padding(20.dp),
                     )
@@ -396,7 +417,7 @@ fun AccessibleDetail(
 }
 
 @Composable
-private fun AccessiblePlayer(
+internal fun AccessiblePlayer(
     playback: SpeechController.Playback,
     speed: ReadingSpeed,
     actions: DetailActions,

@@ -10,7 +10,10 @@ import com.jskaleel.vizhi_tamil.core.ocr.OcrConfig
 import com.jskaleel.vizhi_tamil.core.tts.SpeechController
 import com.jskaleel.vizhi_tamil.data.repository.SettingsRepository
 import com.jskaleel.vizhi_tamil.domain.model.ImageOCR
+import com.jskaleel.vizhi_tamil.domain.model.ReaderTextScale
 import com.jskaleel.vizhi_tamil.domain.model.ReadingSpeed
+import com.jskaleel.vizhi_tamil.domain.model.ScanPage
+import com.jskaleel.vizhi_tamil.domain.model.withPageText
 import com.jskaleel.vizhi_tamil.domain.usecase.OCRUseCase
 import com.jskaleel.vizhi_tamil.ui.navigation.AppRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -51,6 +54,10 @@ class ImageOCRDetailViewModel @Inject constructor(
         .map { it.readingSpeed }
         .stateIn(viewModelScope, SharingStarted.Eagerly, ReadingSpeed.NORMAL)
 
+    val readerTextScale: StateFlow<Float> = settingsRepository.settings
+        .map { it.readerTextScale }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, ReaderTextScale.DEFAULT)
+
     private val _events = Channel<DetailEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
@@ -88,9 +95,26 @@ class ImageOCRDetailViewModel @Inject constructor(
 
     fun onReplay() = play(fromOffset = 0)
 
+    /**
+     * Paged (PDF) play button: resumes if reading was paused on the visible page,
+     * otherwise starts reading from the top of that page.
+     */
+    fun onPlayPausePage(page: ScanPage) {
+        val current = playback.value
+        when {
+            current.isSpeaking -> speechController.pause()
+            current.position > 0 && current.position in page.start..page.end -> speechController.resume()
+            else -> play(fromOffset = page.start)
+        }
+    }
+
     fun onSpeedChange(speed: ReadingSpeed) {
         speechController.setRate(speed.rate)
         viewModelScope.launch { settingsRepository.setReadingSpeed(speed) }
+    }
+
+    fun onReaderTextScaleChange(scale: Float) {
+        viewModelScope.launch { settingsRepository.setReaderTextScale(scale) }
     }
 
     private fun play(fromOffset: Int) {
@@ -107,19 +131,28 @@ class ImageOCRDetailViewModel @Inject constructor(
 
     fun onStartEdit() {
         stopReading()
-        updateContent { it.copy(isEditing = true) }
+        updateContent { it.copy(isEditing = true, editingPage = null) }
     }
 
-    fun onCancelEdit() = updateContent { it.copy(isEditing = false) }
+    /** PDF scans are edited one page at a time so page boundaries stay correct. */
+    fun onStartEditPage(page: Int) {
+        stopReading()
+        updateContent { it.copy(isEditing = true, editingPage = page) }
+    }
+
+    fun onCancelEdit() = updateContent { it.copy(isEditing = false, editingPage = null) }
 
     fun onSaveEdit(newText: String) {
         val current = _uiState.value as? ImageOCRDetailUiState.Content ?: return
+        val page = current.editingPage
         viewModelScope.launch {
-            ocrUseCase.updateScanText(scanId, newText)
-            _uiState.value = current.copy(
-                scan = current.scan.copy(text = newText),
-                isEditing = false,
-            )
+            val updated = if (page != null && page in current.scan.pages.indices) {
+                current.scan.withPageText(page, newText).also { ocrUseCase.updateScanPages(it) }
+            } else {
+                ocrUseCase.updateScanText(scanId, newText)
+                current.scan.copy(text = newText)
+            }
+            _uiState.value = current.copy(scan = updated, isEditing = false, editingPage = null)
         }
     }
 
@@ -159,7 +192,12 @@ class ImageOCRDetailViewModel @Inject constructor(
 
 sealed interface ImageOCRDetailUiState {
     data object Loading : ImageOCRDetailUiState
-    data class Content(val scan: ImageOCR, val isEditing: Boolean = false) : ImageOCRDetailUiState
+    data class Content(
+        val scan: ImageOCR,
+        val isEditing: Boolean = false,
+        /** Page being edited in a paged (PDF) scan; null edits the whole text. */
+        val editingPage: Int? = null,
+    ) : ImageOCRDetailUiState
     data object Error : ImageOCRDetailUiState
 }
 
