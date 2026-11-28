@@ -105,7 +105,6 @@ dependencies {
     implementation(libs.hilt.compose)
     ksp(libs.hilt.compiler)
     implementation(libs.navigation.compose)
-    implementation(libs.kotlinx.serialization.json)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.cz.tesseract4android.openmp)
@@ -133,6 +132,5 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
 
     androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.room.testing)
 }
