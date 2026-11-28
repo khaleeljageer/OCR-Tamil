@@ -1,50 +1,243 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">விழி தமிழ்</string>
 
-    <string name="app_icon">App Icon</string>
-    <string name="initializing">துவங்குகிறது…</string>
-    <string name="check_trained_model">பயிற்சி பெற்ற மாதிரிகளை சரிபார்க்கிறது</string>
-    <string name="downloading_data">Tesseract தரவு பதிவிறக்கபடுகிறது</string>
-    <string name="verification_completed">சரிபார்ப்பு முடிந்தது</string>
-    <string name="downloading_lang_data">%s தரவைப் பதிவிறக்குகிறது.</string>
-    <string name="error_string">ஏதோ பிழை ஏற்பட்டுள்ளது\nதயவுசெய்து பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
-    <string name="network_error">இணைய இணைப்பை சரிபார்க்கவும்.</string>
-    <string name="choose_pdf">PDF\'ஐ தேர்வு செய்யவும்.</string>
-    <string name="capture_image">படம் பிடிக்க</string>
-    <string name="recent_files">சமீபத்திய கோப்புகள்</string>
-    <string name="settings">அமைப்புகள்</string>
-    <string name="source_code">மூல நிரல்</string>
-    <string name="open_sources">மூன்றாம் தரப்பு நூலகங்கள்</string>
-    <string name="share_app">செயலியை பகிரவும்</string>
-    <string name="share_text">Vizhi Tamil செயலி படங்கள் மற்றும் PDF கோப்புகளிலுள்ள உரைகளை பிரித்து கொடுக்கும். இது பார்வை மாற்று திறனாளிகள் இலவசமாக பயன்படுத்தி பயன்பெரும் வகையில் வடிவமைக்கப்பட்டுள்ளது.\n%s</string>
-    <string name="privacy_policy">தனியுரிமைக் கொள்கை</string>
-    <string name="kaniyam_foundation">கணியம் அறக்கட்டளை</string>
-    <string name="kaniyam_foundation_desc"><![CDATA[<p><b>தொலை நோக்கு – Vision</b><br>தமிழ் மொழி மற்றும் இனக்குழுக்கள் சார்ந்த மெய்நிகர்வளங்கள், கருவிகள் மற்றும் அறிவுத்தொகுதிகள், அனைவருக்கும்  கட்டற்ற அணுக்கத்தில் கிடைக்கும் சூழல்
-<br><b>பணி இலக்கு  – Mission</b><br>அறிவியல் மற்றும் சமூகப் பொருளாதார வளர்ச்சிக்கு ஒப்ப, தமிழ் மொழியின் பயன்பாடு வளர்வதை உறுதிப்படுத்துவதும், அனைத்து அறிவுத் தொகுதிகளும், வளங்களும் கட்டற்ற அணுக்கத்தில் அனைவருக்கும் கிடைக்கச்செய்தலும்.<br>
-<a>https://kaniyam.com</a></p>]]></string>
-    <string name="vglug_foundation">VGLUG அறக்கட்டளை</string>
-    <string name="vglug_foundation_desc"><![CDATA[<p>விழுப்புரம் குனு/லினக்ஸ் பயனர்கள் குழு (VGLUG) என்பது 2013 ஆம் ஆண்டில் தொடங்கப்பட்ட ஒரு இலாப நோக்கற்ற அமைப்பாகும். இந்த அமைப்பு ஒரு சமூக இயக்கமாகும். இது கட்டற்ற மென்பொருள் தத்துவத்தின் சாரத்துடன் அறிவியல் மற்றும் சமூகப் பொருளாதார வளர்ச்சிக்கு ஏற்ப FOSS தத்துவத்தினை மக்களிடையே கொண்டு சேர்க்கும் வேலையை செய்துவருகிறது.
-    <br>
-<a>https://vglug.org</a></p>]]></string>
-    <string name="version">பதிப்பு: %s</string>
-    <string name="delete_scan">கோப்பை அழி</string>
-    <string name="no_recent_scan">சமீபத்திய கோப்புகள்\nஎதுவும் இல்லை</string>
-    <string name="page">பக்கம்: %d</string>
-    <string name="accuracy">துல்லியத்தன்மை: </string>
-    <string name="next_page">அடுத்த பக்கம்</string>
-    <string name="previous_page">முந்தைய பக்கம்</string>
-    <string name="contributors">பங்களிப்பாளர்கள்</string>
-    <string name="loading">காத்திருக்கவும்…</string>
-    <string name="close_page_message">இந்தப் பக்கத்தை மூட வேண்டுமா?</string>
-    <string name="yes">ஆம்</string>
-    <string name="no">வேண்டாம்</string>
-    <string name="exceed_maximum_page_title">அதிகபட்ச பக்க எண்ணிக்கை</string>
-    <string name="exceed_maximum_page">தற்போது, %d பக்கங்களுக்கு மேல் உள்ள PDF-ஐ நாங்கள் அனுமதிப்பதில்லை. தயவு செய்து வேறு PDF-ஐ தேர்வு செய்யவும்</string>
-    <string name="close">மூடு</string>
-    <string name="conversion_complete">தரவு\nமாற்றம் முடிந்தது…</string>
-    <string name="converting">தரவு\nமாற்றப்படுகிறது…</string>
-    <string name="terms_amp_conditions">விதிமுறைகள் மற்றும் நிபந்தனைகள்</string>
-    <string name="english">ஆங்கில</string>
-    <string name="tamil">தமிழ்</string>
+    <!-- App -->
+    <string name="app_name">விழி தமிழ்</string>
+    <string name="tagline">எழுத்தைப் பாருங்கள். எழுத்தைக் கேளுங்கள்.</string>
+
+    <!-- Common actions -->
+    <string name="action_back">பின்செல்</string>
+    <string name="action_cancel">ரத்து செய்</string>
+    <string name="action_close">மூடு</string>
+    <string name="action_continue">தொடரவும்</string>
+    <string name="action_retry">மீண்டும் முயலவும்</string>
+    <string name="action_help">உதவி</string>
+    <string name="action_more">மேலும் விருப்பங்கள்</string>
+    <string name="action_copy">நகலெடு</string>
+    <string name="action_copy_text">எழுத்தை நகலெடு</string>
+    <string name="action_share">பகிர்</string>
+    <string name="action_edit">எழுத்தைத் திருத்து</string>
+    <string name="action_save">சேமி</string>
+    <string name="action_save_txt">உரைக் கோப்பாகச் சேமி (.txt)</string>
+    <string name="action_delete">நீக்கு</string>
+    <string name="action_delete_scan">இந்த ஸ்கேனை நீக்கு</string>
+    <string name="action_clear_selection">தேர்வை நீக்கு</string>
+    <string name="action_clear_search">தேடலை அழி</string>
+    <string name="action_play">சத்தமாகப் படி</string>
+    <string name="action_pause">வாசிப்பை நிறுத்து</string>
+    <string name="action_from_start">முதலிலிருந்து</string>
+    <string name="action_new_scan">புதிய ஸ்கேன்</string>
+    <string name="action_read_aloud">சத்தமாகப் படி</string>
+    <string name="state_selected">தேர்ந்தெடுக்கப்பட்டது</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">முகப்பு</string>
+    <string name="nav_history">வரலாறு</string>
+    <string name="nav_settings">அமைப்புகள்</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_step">படி %1$d / %2$d</string>
+    <string name="onboarding_title">விழிக்கு வரவேற்கிறோம்</string>
+    <string name="onboarding_body">புத்தகங்கள், அச்சிட்ட பக்கங்கள், எழுத்துகள் உள்ள ஸ்கிரீன்ஷாட்கள் — எந்தத் தமிழ் அல்லது ஆங்கில எழுத்தையும் விழியிடம் காட்டுங்கள். விழி அதைச் சத்தமாகப் படித்துச் சொல்லும். இணையம் இல்லாமலே உங்கள் தொலைபேசியில் வேலை செய்யும்.</string>
+    <string name="onboarding_choose_language">மொழியைத் தேர்ந்தெடுங்கள்</string>
+    <string name="onboarding_hear">எப்படிப் பயன்படுத்துவது? கேளுங்கள்</string>
+    <string name="walkthrough_intro">முதலில் விழி எப்படித் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுங்கள். பிறகு குரல்களைத் தயார் செய்வோம். அதன் பின், பெரிய கேமரா பொத்தானைத் தட்டி, அச்சிட்ட எழுத்தைக் காட்டுங்கள் — விழி அதைப் படித்துச் சொல்லும். முந்தைய ஸ்கேன்கள் வரலாற்றில் இருக்கும்.</string>
+    <string name="onboarding_mode_title">விழியை எப்படிப் பயன்படுத்த விரும்புகிறீர்கள்?</string>
+    <string name="onboarding_mode_body">உங்களுக்கு ஏற்ற காட்சியைத் தேர்ந்தெடுங்கள். முழுச் செயலியும் உங்கள் தேர்வின்படி மாறும். அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம்.</string>
+    <string name="onboarding_mode_talkback">TalkBack இயக்கத்தில் உள்ளதால், எளிதாகப் படிக்கும் காட்சி ஏற்கனவே தேர்ந்தெடுக்கப்பட்டுள்ளது.</string>
+    <string name="onboarding_mode_pick_one">தொடர இரண்டில் ஒரு காட்சியைத் தேர்ந்தெடுங்கள்.</string>
+    <string name="onboarding_setup_title">விழியைத் தயார் செய்வோம்</string>
+    <string name="onboarding_setup_body">இந்தப் படிகளை ஒருமுறை செய்தால் போதும். ஒவ்வொரு பொத்தானும் சரியான திரையைத் திறக்கும்; முடிந்ததும் இங்கே திரும்பி வாருங்கள், பட்டியல் தானாகப் புதுப்பிக்கப்படும். இதன் பிறகு விழி இணையம் இல்லாமல் வேலை செய்யும்.</string>
+    <string name="onboarding_setup_incomplete">சில படிகள் இன்னும் முடியவில்லை. விழி எழுத்தை அடையாளம் காணும், ஆனால் சத்தமாகப் படிப்பது வேலை செய்யாமல் போகலாம் அல்லது சரியாக ஒலிக்காமல் போகலாம். பின்னர் அமைப்புகள் → குரல் அமைப்பில் முடிக்கலாம்.</string>
+    <string name="onboarding_finish">விழியைப் பயன்படுத்தத் தொடங்குங்கள்</string>
+    <string name="onboarding_finish_later">மீதியைப் பின்னர் முடிக்கிறேன்</string>
+
+    <!-- View modes -->
+    <string name="mode_standard_title">சாதாரணக் காட்சி</string>
+    <string name="mode_standard_audience">திரையை எளிதாகப் படிக்கக்கூடியவர்களுக்கு.</string>
+    <string name="mode_standard_effect_1">வழக்கமான எழுத்து அளவு, கச்சிதமான Material வடிவமைப்பு</string>
+    <string name="mode_standard_effect_2">கீழ்ப் பட்டையில் முகப்பு, வரலாறு, அமைப்புகள்</string>
+    <string name="mode_standard_effect_3">முகப்பில் சமீபத்திய ஸ்கேன்கள், வரலாற்றில் தேடல் மற்றும் பல தேர்வு</string>
+    <string name="mode_standard_effect_4">‘சத்தமாகப் படி’ தட்டினால் மட்டுமே படிக்கும்</string>
+    <string name="mode_accessible_title">எளிதாகப் படிக்கும் காட்சி</string>
+    <string name="mode_accessible_audience">பார்வை மாற்றுத்திறனாளிகள் மற்றும் பெரிய எழுத்தை விரும்பும் அனைவருக்கும்.</string>
+    <string name="mode_accessible_effect_1">மிகப் பெரிய எழுத்துகளும் பொத்தான்களும், எழுத்து அளவு கட்டுப்பாட்டுடன்</string>
+    <string name="mode_accessible_effect_2">முகப்பில் மூன்று பெரிய பொத்தான்கள்: கேமரா, படங்கள், PDF</string>
+    <string name="mode_accessible_effect_3">ஒவ்வொரு ஸ்கேனுக்குப் பிறகும் எழுத்து தானாகச் சத்தமாகப் படிக்கப்படும்</string>
+    <string name="mode_accessible_effect_4">ஒவ்வொரு திரையும் சத்தமாக விவரிக்கப்படும்; அதிக மாறுபாட்டு நிறங்கள் உண்டு</string>
+    <string name="mode_switch_to">%1$s-க்கு மாற்று</string>
+    <string name="mode_switch_confirm_title">%1$s-க்கு மாற்றவா?</string>
+    <string name="mode_switch_what_changes">முழுச் செயலியிலும் என்ன மாறும்:</string>
+    <string name="mode_switch_reversible">உங்கள் ஸ்கேன்கள் அப்படியே இருக்கும். அமைப்புகளில் எப்போது வேண்டுமானாலும் திரும்ப மாற்றலாம்.</string>
+    <string name="mode_switch_confirm">%1$s-க்கு மாற்று</string>
+    <string name="mode_switched">%1$s இப்போது இயக்கத்தில் உள்ளது.</string>
+
+    <!-- Home -->
+    <string name="home_greeting">எதைப் படிக்க வேண்டும்?</string>
+    <string name="source_camera">கேமராவில் படிக்கவும்</string>
+    <string name="source_camera_desc">புத்தகம் அல்லது அச்சிட்ட பக்கத்தைக் காட்டுங்கள்</string>
+    <string name="source_gallery">படங்கள்</string>
+    <string name="source_gallery_desc_short">கேலரியிலிருந்து</string>
+    <string name="source_gallery_long">படங்களிலிருந்து தேர்ந்தெடு</string>
+    <string name="source_gallery_desc">ஏற்கனவே உள்ள படத்தைத் தேர்வு செய்யவும்</string>
+    <string name="source_pdf">PDF ஆவணம்</string>
+    <string name="source_pdf_desc_short">கோப்புகளிலிருந்து</string>
+    <string name="source_pdf_long">PDF ஐத் திற</string>
+    <string name="source_pdf_desc">தொலைபேசியில் உள்ள ஆவணத்தைப் படிக்கவும்</string>
+    <string name="home_recent">சமீபத்தியவை</string>
+    <string name="home_see_all">அனைத்தும்</string>
+    <string name="home_recent_empty">உங்கள் ஸ்கேன்கள் இங்கே தோன்றும்.</string>
+    <string name="help_title">விழியைப் பயன்படுத்துவது எப்படி</string>
+    <string name="walkthrough_standard">முகப்புத் திரையின் மேலே கேமராவில் படிக்க ஒரு பெரிய பொத்தான் உள்ளது. அதன் கீழே படங்கள், PDF. ஸ்கேன் செய்த பின் ‘சத்தமாகப் படி’ தட்டி எழுத்தைக் கேளுங்கள். கீழ்ப் பட்டையில் முகப்பு, வரலாறு, அமைப்புகள்.</string>
+    <string name="text_size_smaller">எழுத்தைச் சிறிதாக்கு</string>
+    <string name="text_size_bigger">எழுத்தைப் பெரிதாக்கு</string>
+    <string name="text_size_at_max">எழுத்து மிகப் பெரிய அளவில் உள்ளது.</string>
+    <string name="text_size_at_min">எழுத்து மிகச் சிறிய அளவில் உள்ளது.</string>
+
+    <!-- Processing -->
+    <string name="processing_title">எழுத்தைப் படிக்கிறோம்…</string>
+    <string name="processing_body">சில வினாடிகள் ஆகும்.</string>
+    <string name="processing_page">பக்கம் %1$d / %2$d</string>
+    <string name="processing_step_received">படம் பெறப்பட்டது</string>
+    <string name="processing_step_reading">எழுத்துகளைக் கண்டறிகிறது</string>
+    <string name="processing_step_ready">எழுத்தைத் தயார் செய்கிறது</string>
+    <string name="processing_step_state_done">%1$s, முடிந்தது</string>
+    <string name="processing_step_state_current">%1$s, நடைபெறுகிறது</string>
+    <string name="processing_step_state_pending">%1$s, இன்னும் தொடங்கவில்லை</string>
+    <string name="pdf_truncated">இந்த PDF-இன் முதல் %1$d பக்கங்கள் மட்டுமே படிக்கப்பட்டன.</string>
+
+    <!-- Errors -->
+    <string name="error_title">ஏதோ தவறு நடந்துவிட்டது</string>
+    <string name="error_no_text">எழுத்து எதுவும் கிடைக்கவில்லை. அதிக வெளிச்சத்தில், பக்கத்தைச் சமமாகவும் தெளிவாகவும் வைத்து மீண்டும் முயலவும்.</string>
+    <string name="error_open_file">அந்தக் கோப்பைத் திறக்க முடியவில்லை.</string>
+    <string name="error_engine">எழுத்து அடையாளம் காணும் இயந்திரம் தொடங்கவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="error_camera_unavailable">இந்தத் தொலைபேசியில் கேமரா ஸ்கேனர் இல்லை. படங்களைப் பயன்படுத்தவும்.</string>
+
+    <!-- Result / detail -->
+    <string name="detail_title">படித்த எழுத்து</string>
+    <string name="detail_copied">எழுத்து நகலெடுக்கப்பட்டது</string>
+    <string name="detail_export_failed">உரைக் கோப்பைச் சேமிக்க முடியவில்லை</string>
+    <string name="detail_not_found">இந்த ஸ்கேனைக் கண்டுபிடிக்க முடியவில்லை.</string>
+    <string name="detail_edit_label">அடையாளம் காணப்பட்ட எழுத்து</string>
+    <string name="detail_image_description">ஸ்கேன் செய்த பக்கம்</string>
+    <string name="detail_more_actions">மேலும் செயல்கள்</string>
+    <string name="player_progress">%1$d%% படிக்கப்பட்டது</string>
+    <string name="page_indicator">பக்கம் %1$d / %2$d</string>
+    <string name="page_previous">முந்தைய பக்கம்</string>
+    <string name="page_next">அடுத்த பக்கம்</string>
+    <string name="page_no_text">இந்தப் பக்கத்தில் எழுத்து எதுவும் கண்டறியப்படவில்லை.</string>
+    <string name="page_image_description">பக்கம் %1$d இன் படம்</string>
+    <string name="reader_text_size">எழுத்து அளவு</string>
+    <string name="reader_text_size_change">எழுத்து அளவை மாற்று</string>
+    <string name="reader_text_size_value">%1$d%%</string>
+    <string name="reader_text_size_reset">இயல்பு அளவு</string>
+    <string name="reader_text_size_hint">குறிப்பு: இரண்டு விரல்களால் எழுத்தைப் பெரிதாக்கலாம், சிறிதாக்கலாம்.</string>
+    <string name="player_expand">வாசிப்புக் கட்டுப்பாடுகளைக் காட்டு</string>
+    <string name="player_collapse">வாசிப்புக் கட்டுப்பாடுகளை மறை</string>
+    <string name="player_speed">வேகம்: %1$s</string>
+    <string name="player_state_reading">படிக்கிறது</string>
+    <string name="player_state_stopped">படிக்கவில்லை</string>
+    <string name="delete_scan_title">இந்த ஸ்கேனை நீக்கவா?</string>
+    <string name="delete_scan_message">“%1$s…” நிரந்தரமாக நீக்கப்படும்.</string>
+    <string name="delete_scan_message_open">இந்த ஸ்கேனும் அதன் எழுத்தும் நிரந்தரமாக நீக்கப்படும்.</string>
+    <string name="delete_scans_title">%1$d ஸ்கேன்களை நீக்கவா?</string>
+    <string name="delete_scans_message">தேர்ந்தெடுத்த ஸ்கேன்கள் நிரந்தரமாக நீக்கப்படும்.</string>
+
+    <!-- History -->
+    <string name="history_title">வரலாறு</string>
+    <string name="history_empty_title">இதுவரை ஸ்கேன்கள் இல்லை</string>
+    <string name="history_empty_desc">நீங்கள் ஸ்கேன் செய்யும் எழுத்து மீண்டும் கேட்க இங்கே சேமிக்கப்படும்.</string>
+    <string name="home_search_hint">ஸ்கேன்களைத் தேடு</string>
+    <string name="home_no_results">“%1$s” உடன் பொருந்தும் ஸ்கேன்கள் இல்லை</string>
+    <string name="home_selected_count">%1$d தேர்ந்தெடுக்கப்பட்டன</string>
+
+    <!-- Settings -->
+    <string name="settings_title">அமைப்புகள்</string>
+    <string name="settings_view_mode">காட்சி முறை</string>
+    <string name="settings_view_mode_current">தற்போது: %1$s</string>
+    <string name="settings_language">மொழி</string>
+    <string name="settings_theme">தோற்றம்</string>
+    <string name="settings_theme_system">கணினி</string>
+    <string name="settings_theme_light">வெளிர்</string>
+    <string name="settings_theme_dark">இருள்</string>
+    <string name="settings_reading_speed">வாசிப்பு வேகம்</string>
+    <string name="speed_slow">0.5x</string>
+    <string name="speed_normal">1x</string>
+    <string name="speed_fast">2x</string>
+    <string name="settings_text_size">எழுத்து அளவு</string>
+    <string name="text_size_small">சிறியது</string>
+    <string name="text_size_default">இயல்பு</string>
+    <string name="text_size_large">பெரியது</string>
+    <string name="text_size_larger">இன்னும் பெரியது</string>
+    <string name="text_size_largest">மிகப் பெரியது</string>
+    <string name="text_size_state">எழுத்து அளவு: %1$s, %2$d / %3$d</string>
+    <string name="text_size_preview">விழி இப்படித்தான் உங்களுக்கு எழுத்தைக் காட்டும்.</string>
+    <string name="settings_narration">திரை விளக்கக் குரல்</string>
+    <string name="settings_narration_desc">ஒவ்வொரு திரையையும் சத்தமாக விவரிக்கும் (TalkBack இயக்கத்தில் இருந்தால் தவிர்க்கப்படும்)</string>
+    <string name="settings_high_contrast">அதிக மாறுபாடு</string>
+    <string name="settings_high_contrast_desc">தெளிவான கருப்பு-வெள்ளை நிறங்கள், மஞ்சள் வாசிப்புக் குறியீட்டுடன்</string>
+    <string name="settings_ocr_title">எழுத்து அடையாளம் காணல்</string>
+    <string name="settings_language_ocr">மொழிகள்</string>
+    <string name="settings_ocr_language_value">தமிழ் + ஆங்கிலம்</string>
+    <string name="settings_psm">பக்க அமைப்பு</string>
+    <string name="settings_psm_value">தானியங்கி (திசையைக் கண்டறியும்)</string>
+    <string name="settings_export">ஏற்றுமதி வடிவம்</string>
+    <string name="settings_export_value">எளிய உரை (.txt)</string>
+    <string name="settings_ocr_offline_note">சிறந்த முடிவுகளுக்காக இவை அமைக்கப்பட்டுள்ளன; முழுமையாக இணையம் இல்லாமல் வேலை செய்யும்.</string>
+    <string name="voice_setup_title">குரல் அமைப்பு</string>
+    <string name="voice_setup_row_desc">Google பேச்சு இயந்திரம், தமிழ்/ஆங்கிலக் குரல்கள்</string>
+    <string name="voice_setup_body">எழுத்தைச் சத்தமாகப் படிக்க விழி Google பேச்சு இயந்திரத்தைப் பயன்படுத்துகிறது. இணையம் இல்லாமல் படிக்க, தமிழ் மற்றும் ஆங்கிலக் குரல்களைப் பதிவிறக்குங்கள்.</string>
+    <string name="about_row_desc">பதிப்பு, தனியுரிமை, ஆதரவு</string>
+
+    <!-- Voice setup checklist -->
+    <string name="setup_progress">%2$d படிகளில் %1$d முடிந்தன</string>
+    <string name="setup_ocr_title">தமிழ், ஆங்கில எழுத்து அடையாளம்</string>
+    <string name="setup_ocr_preparing">தயாராகிறது… (செயலியிலேயே உள்ளது, பதிவிறக்கம் தேவையில்லை)</string>
+    <string name="setup_ocr_ready">தயார் — இணையம் இல்லாமல் வேலை செய்யும்</string>
+    <string name="setup_ocr_failed">தயார் செய்ய முடியவில்லை. சேமிப்பிடத்தைக் காலி செய்து மீண்டும் முயலவும்.</string>
+    <string name="setup_google_title">Google பேச்சுச் சேவைகள்</string>
+    <string name="setup_google_done">நிறுவப்பட்டுள்ளது</string>
+    <string name="setup_google_todo">தமிழில் சத்தமாகப் படிக்க இது தேவை</string>
+    <string name="setup_google_action">Play Store-இல் நிறுவு</string>
+    <string name="setup_tamil_title">தமிழ்க் குரல் (இணையமின்றி)</string>
+    <string name="setup_tamil_todo">திறக்கும் திரையில் தமிழ் (இந்தியா) என்பதைக் கண்டறிந்து பதிவிறக்கத்தைத் தட்டவும்</string>
+    <string name="setup_tamil_action">தமிழ்க் குரலைப் பதிவிறக்கு</string>
+    <string name="setup_english_title">ஆங்கிலக் குரல் (இணையமின்றி)</string>
+    <string name="setup_english_todo">திறக்கும் திரையில் English (India) என்பதைக் கண்டறிந்து பதிவிறக்கத்தைத் தட்டவும்</string>
+    <string name="setup_english_action">ஆங்கிலக் குரலைப் பதிவிறக்கு</string>
+    <string name="setup_voice_done">பதிவிறக்கப்பட்டது</string>
+    <string name="setup_default_title">Google இயல்புக் குரலாக</string>
+    <string name="setup_default_done">உங்கள் தொலைபேசியின் இயல்புப் பேச்சு இயந்திரம் Google</string>
+    <string name="setup_default_todo">“Speech Services by Google” என்பதை விருப்ப இயந்திரமாகத் தேர்ந்தெடுத்து, திரும்பி வாருங்கள். இது TalkBack தமிழைப் படிக்கவும் உதவும்.</string>
+    <string name="setup_default_action">குரல் அமைப்புகளைத் திற</string>
+    <string name="setup_test_voice">குரலைச் சோதி</string>
+
+    <!-- About -->
+    <string name="about_title">விழி பற்றி</string>
+    <string name="about_version">பதிப்பு %1$s</string>
+    <string name="about_what_title">விழி என்ன செய்யும்</string>
+    <string name="about_what_body">அச்சிட்ட தமிழ், ஆங்கில எழுத்துகளைக் கேட்க, பெரிய எழுத்தில் படிக்க, நகலெடுக்க அல்லது பகிரக்கூடிய எழுத்தாக விழி மாற்றுகிறது.</string>
+    <string name="about_point_offline">எழுத்து அடையாளம் செயலியிலேயே உள்ளது — இணையம் இல்லை, பதிவேற்றம் இல்லை.</string>
+    <string name="about_point_voice">Google-இன் இணையமில்லாத தமிழ், ஆங்கிலக் குரல்களில் படிக்கும்.</string>
+    <string name="about_point_private">உங்கள் ஸ்கேன்கள் உங்கள் தொலைபேசியிலேயே இருக்கும்.</string>
+    <string name="about_point_modes">இரண்டு காட்சிகள்: சாதாரணம், பார்வை மாற்றுத்திறனாளிகளுக்கான எளிதாகப் படிக்கும் காட்சி.</string>
+    <string name="about_privacy">தனியுரிமைக் கொள்கை</string>
+    <string name="about_terms">விதிமுறைகள் &amp; நிபந்தனைகள்</string>
+    <string name="about_support">திட்டத்தை ஆதரிக்கவும்</string>
+    <string name="about_rate">Google Play-இல் மதிப்பிடவும்</string>
+    <string name="about_credits">எழுத்து அடையாளம்: Tesseract OCR. குரல்: Android உரை-பேச்சு இயந்திரம்.</string>
+
+    <!-- Screen narration (accessible mode) -->
+    <string name="narration_hear_again">மீண்டும் கேள்</string>
+    <string name="narration_show_more">முழு விளக்கத்தைக் காட்டு</string>
+    <string name="narration_onboarding_welcome">விழிக்கு வரவேற்கிறோம். தமிழ் அல்லது ஆங்கிலத்தைத் தேர்ந்தெடுத்து, கீழே உள்ள தொடரவும் பொத்தானைத் தட்டுங்கள்.</string>
+    <string name="narration_onboarding_mode">ஒரு காட்சியைத் தேர்ந்தெடுங்கள். எளிதாகப் படிக்கும் காட்சியில் பெரிய எழுத்துகள், எல்லாம் சத்தமாகப் படிக்கப்படும். சாதாரணக் காட்சி வழக்கமான அமைப்பு.</string>
+    <string name="narration_onboarding_setup">குரல் அமைப்பு. ஒவ்வொரு படிக்கும் ஒரு பொத்தான் உண்டு. அவற்றை முடித்து, கீழே உள்ள விழியைப் பயன்படுத்தத் தொடங்குங்கள் பொத்தானைத் தட்டுங்கள்.</string>
+    <string name="narration_home">முகப்பு. மூன்று பெரிய பொத்தான்கள்: கேமராவில் படிக்க, படங்களிலிருந்து தேர்ந்தெடுக்க, PDF திறக்க. வரலாறு, அமைப்புகள் பொத்தான்கள் மேலே வலதுபுறம்.</string>
+    <string name="narration_processing">உங்கள் எழுத்தை இப்போது படிக்கிறோம். சற்று காத்திருங்கள்.</string>
+    <string name="narration_result">உங்கள் எழுத்து தயார். கீழே உள்ள பெரிய பொத்தான் அதைச் சத்தமாகப் படிக்கும்.</string>
+    <string name="narration_history">வரலாறு. %1$d முந்தைய ஸ்கேன்கள். மீண்டும் கேட்க ஒன்றைத் தட்டுங்கள். நீக்க நீண்ட நேரம் அழுத்துங்கள்.</string>
+    <string name="narration_history_empty">வரலாறு. இதுவரை ஸ்கேன்கள் இல்லை.</string>
+    <string name="narration_settings">அமைப்புகள். காட்சி முறை, மொழி, எழுத்து அளவு, வாசிப்பு வேகம் மற்றும் பல.</string>
+    <string name="narration_about">விழி பற்றி. பதிப்பு, தனியுரிமைக் கொள்கை, ஆதரவு.</string>
 </resources>
